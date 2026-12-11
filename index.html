@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="A Paixão em Cenas: os capítulos 12 a 17 de Vida de Jesus contados em imagens, luz e som — da última Páscoa à ressurreição.">
+<meta name="theme-color" content="#0b0907">
+<meta property="og:title" content="A Paixão em Cenas">
+<meta property="og:description" content="Da última Páscoa à ressurreição, em imagens, luz e som.">
+<meta property="og:image" content="https://paulorltenorio.github.io/paixao-em-cenas/capa.jpg">
+<title>A Paixão em Cenas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0907'/%3E%3Cpath d='M50 18v64M32 38h36' stroke='%23e8c98a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/filme.css?v=1">
+</head>
+<body>
+<div id="palco" aria-label="Filme: a Paixão de Cristo em imagens">
+  <div class="camada"><div class="fundo"></div><img alt="" draggable="false" hidden><div class="svgbox"></div></div>
+  <div class="camada"><div class="fundo"></div><img alt="" draggable="false" hidden><div class="svgbox"></div></div>
+  <canvas id="fx-mult"></canvas><canvas id="fx-luz"></canvas><canvas id="fx-norm"></canvas>
+  <div class="vinheta"></div><div class="grao"></div>
+  <div id="abertura" aria-live="polite"></div>
+  <div id="falas" aria-live="polite"></div>
+  <div id="piscar" aria-hidden="true"></div>
+</div>
+
+<div id="barras" aria-label="Capítulos"></div>
+
+<div id="controles">
+  <a id="ref" target="_blank" rel="noopener noreferrer" hidden title="Ler este trecho no livro">📖 <span></span></a>
+  <div class="botoes">
+    <button id="btn-ant" aria-label="Cena anterior">⟨</button>
+    <button id="btn-play" aria-label="Pausar">❚❚</button>
+    <button id="btn-prox" aria-label="Próxima cena">⟩</button>
+    <button id="btn-som" aria-label="Ligar som">🔇</button>
+    <button id="btn-menu" aria-label="Capítulos e opções">☰</button>
+    <button id="btn-tela" aria-label="Tela cheia">⛶</button>
+  </div>
+</div>
+
+<section id="inicio">
+  <div class="inicio-luz" aria-hidden="true"></div>
+  <div class="inicio-conteudo">
+    <p class="sobre">Vida de Jesus · cap. 12–17</p>
+    <h1>A Paixão<span>em cenas</span></h1>
+    <p class="lema">Da última Páscoa à ressurreição — em imagens, luz e som.</p>
+    <div class="acoes">
+      <button id="ver-som" class="principal">▶ Assistir com som</button>
+      <button id="ver-mudo">Assistir sem som</button>
+    </div>
+    <p class="duracao"><span id="duracao"></span> · toca sozinho; toque para pausar</p>
+    <p class="ou">ou comece por um capítulo</p>
+    <div id="inicio-caps" class="caps"></div>
+  </div>
+</section>
+
+<div id="dica" hidden><span>⟲ toque à esquerda volta</span><span>toque no meio pausa</span><span>toque à direita avança ⟳</span><span>segure para parar e olhar</span></div>
+
+<section id="menu" hidden role="dialog" aria-label="Capítulos e opções">
+  <div class="menu-caixa">
+    <h2>Capítulos</h2>
+    <div id="menu-caps" class="caps"></div>
+    <label class="opcao"><input type="checkbox" id="chk-calmo"> Menos movimento (sem tremor nem clarões)</label>
+    <p><a class="link-livro" target="_blank" rel="noopener noreferrer">📖 Ler os capítulos no livro <i>Vida de Jesus</i></a></p>
+    <p><a href="https://paulorltenorio.github.io/estudos-biblicos/">← Outros estudos</a></p>
+    <p id="creditos" class="creditos"></p>
+    <button id="menu-fechar" class="principal">Continuar ▶</button>
+  </div>
+</section>
+
+<section id="tela-fim" hidden>
+  <h2>Ele vive.</h2>
+  <p>E voltará para buscar os Seus.</p>
+  <div class="acoes">
+    <button id="de-novo" class="principal">↺ Assistir de novo</button>
+    <a class="link-livro botao" target="_blank" rel="noopener noreferrer">📖 Ler no livro</a>
+    <a class="botao" href="https://paulorltenorio.github.io/estudos-biblicos/">Outros estudos</a>
+  </div>
+</section>
+
+<script type="module" src="js/filme.js?v=1"></script>
+</body>
+</html>
