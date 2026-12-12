@@ -34,6 +34,7 @@ let calmo = localStorage.getItem('px.calmo') ? localStorage.getItem('px.calmo') 
 let idx = 0, tCena = 0, tocando = false, segurando = false, congelado = null, ultimo = performance.now(), relogio = 0;
 let ativa = 0;                  // camada ativa (0/1)
 const camadas = camadasEl.map((el) => ({ el, bg: el.querySelector('.fundo'), img: el.querySelector('img'), svgBox: el.querySelector('.svgbox'), cena: null, svg: null, t: 0, nat: [1, 1], est: null }));
+const QFADE = 2.4;               // segundos de fusão entre quadros da mesma cena
 const imagens = new Map();       // nome -> HTMLImageElement (carregada)
 function carregar(nome) {
   if (!nome) return Promise.resolve();
@@ -42,7 +43,7 @@ function carregar(nome) {
   im.p = new Promise((ok) => { im.onload = () => ok(im); im.onerror = () => ok(im); });
   imagens.set(nome, im); return im.p;
 }
-function preCarregar(i) { for (let k = i; k < Math.min(SEQ.length, i + 4); k++) carregar(SEQ[k].img); }
+function preCarregar(i) { for (let k = i; k < Math.min(SEQ.length, i + 4); k++) { carregar(SEQ[k].img); (SEQ[k].quadros || []).forEach(([, n]) => carregar(n)); } }
 
 // ---------- barras de progresso (uma por capítulo, como "stories") ----------
 ATOS.forEach((a, k) => {
@@ -86,6 +87,12 @@ function transformar(cm, u, W, H) {
   const [dx, dy] = FX.tremor(cm.cena, u, relogio, calmo);
   tx += dx; ty += dy;
   cm.img.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${s})`;
+  // quadros: a mesma cena em outros momentos (imagens alinhadas), que surgem por fusão lenta
+  if (cm.extras) cm.extras.forEach((x) => {
+    x.el.style.transform = cm.img.style.transform;
+    const k = clamp((u - x.u) * cm.cena.dur / QFADE);
+    x.el.style.opacity = (k * k * (3 - 2 * k)).toFixed(3);
+  });
   cm.mapa = (x, y) => [tx + x * iw, ty + y * ih];
 }
 
@@ -94,6 +101,7 @@ function montar(cm, c) {
   cm.cena = c; cm.t = 0; cm.est = FX.novoEstado(c);
   cm.el.className = 'camada ' + (c.fundo ? 'fundo-' + c.fundo : '') + (c.tipo === 'ato' ? ' fundo-preto' : '');
   cm.svgBox.innerHTML = ''; cm.svg = null;
+  (cm.extras || []).forEach((x) => x.el.remove()); cm.extras = null;
   if (c.img) {
     const im = imagens.get(c.img);
     cm.img.src = `img/${c.img}.webp`; cm.img.hidden = false;
@@ -101,6 +109,11 @@ function montar(cm, c) {
     cm.img.style.filter = c.clarear ? `contrast(1.06) saturate(0.92) sepia(0.08) brightness(${c.clarear})` : '';
     cm.img.style.width = cm.nat[0] + 'px'; cm.img.style.height = cm.nat[1] + 'px';
     cm.bg.style.backgroundImage = `url(img/${c.img}.webp)`;
+    if (c.quadros) cm.extras = c.quadros.map(([u, nome]) => {
+      const el = document.createElement('img'); el.alt = ''; el.draggable = false; el.src = `img/${nome}.webp`;
+      el.style.cssText = cm.img.style.cssText; el.style.opacity = 0;
+      cm.svgBox.before(el); return { u, el };
+    });
   } else {
     cm.img.hidden = true; cm.img.removeAttribute('src');
     // abertura de capítulo: a primeira pintura do capítulo, bem desfocada e escura, ao fundo
@@ -152,7 +165,7 @@ function ir(i, { suave = true } = {}) {
   const c = SEQ[i];
   preCarregar(i);
   const prox = camadas[1 - ativa];
-  carregar(c.img).then(() => {
+  Promise.all([carregar(c.img), ...(c.quadros || []).map(([, n]) => carregar(n))]).then(() => {
     if (idx !== i) return;
     montar(prox, c);
     camadas[ativa].el.classList.remove('ativa'); prox.el.classList.add('ativa');

@@ -25,6 +25,9 @@ Para conferir: `#N` no fim do endereço abre direto a cena N (sem tela inicial).
 - **Texto mínimo:** uma frase por vez, em palavras minhas, ou citação curta (com link do trecho em todas as cenas: botão 📖).
 - **Som** só com o toque inicial ("Assistir com som"); "Menos movimento" tira tremor e clarões (liga sozinho se o aparelho pede).
 
+## Imagens geradas (Gemini, 12/12/2026)
+Piloto no Getsêmani: `getsemani-01` a `06` foram feitas no Gemini (Nano Banana) a partir de **uma** imagem editada passo a passo ("mesma cena, mude só…"), para os quadros casarem. O motor troca os quadros por fusão lenta dentro da cena (`quadros: [[u, 'nome'], …]` no `roteiro.js`). Originais em `_trabalho/gemini/`; `_trabalho/ferramentas/alinhar.py` alinha quadros se a câmera do Gemini mudar.
+
 ## Créditos das pinturas (todas em domínio público)
 | Arquivo | Obra | Fonte |
 |---|---|---|
