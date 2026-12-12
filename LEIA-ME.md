@@ -75,3 +75,10 @@ Piloto no Getsêmani: `getsemani-01` a `06` foram feitas no Gemini (Nano Banana)
 | `aurora` | James Tissot, (título no acervo do museu) | Brooklyn Museum 00.159.326 |
 | `ressuscitou` | Carl Bloch, *A Ressurreição* (1881) | Wikimedia Commons |
 | `porta` | James Tissot, *The Signs on the Door* | Jewish Museum (NY), via Wikimedia Commons |
+
+## v2 — filme (12/12/2026)
+`v2/` é o formato novo, pedido pelo Paulo: filme 16:9 que toca sozinho, com vídeos e sequências de quadros do Gemini, balões de fala de gibi, legendas curtas e trilha do Gemini (sem som sintetizado). Por enquanto só o cap. 13.
+- `v2/js/roteiro.js`: as tomadas (vídeo `v` ou quadros `q` + `seg`, balões `bal` com x/y na boca de quem fala, legendas `leg`, volume da música `mus`).
+- `v2/js/filme.js`: o player. `PX.ver(i, seg)` no console mostra uma tomada parada, para conferir.
+- Originais em `_trabalho/v2/` (fora do git); `_trabalho/ferramentas/midia-v2.sh` converte para `v2/media/`.
+- Ao mudar o roteiro, subir o `?v=` em `index.html` e no import do `filme.js` (cache do navegador).
