@@ -1,0 +1,80 @@
+/* A Paixão em Cenas — v2: filme contínuo (vídeos + quadros), balões de fala, trilha real */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; color: #f3ead8; overflow: hidden;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* palco: quadro 16:9 sempre inteiro na tela */
+#palco { position: fixed; inset: 0; display: grid; place-items: center; }
+#quadro { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+  container-type: inline-size; }
+.camada { position: absolute; inset: 0; opacity: 0; transition: opacity var(--fusao, 0.9s) ease; }
+.camada.on { opacity: 1; }
+.camada video, .camada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.camada .mov { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.camada img { opacity: 0; }
+.vinheta { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
+.grao { position: absolute; inset: -50%; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grao 0.6s steps(4) infinite; }
+@keyframes grao { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+#escuro { position: absolute; inset: 0; background: #000; opacity: 1; transition: opacity 1.4s ease; pointer-events: none; }
+
+/* balões de fala, como em gibi */
+.balao { position: absolute; max-width: 34cqw; padding: 1.1cqw 1.6cqw; border-radius: 2.2cqw;
+  background: #fbf7ee; color: #1d1712; font-size: clamp(13px, 2.15cqw, 30px); line-height: 1.25; font-style: italic;
+  box-shadow: 0 0.6cqw 2.4cqw rgba(0, 0, 0, 0.55); opacity: 0; transform: scale(0.6); transform-origin: var(--ox, 20%) 100%;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); pointer-events: none; }
+.balao.on { opacity: 1; transform: scale(1); }
+.balao::after { content: ''; position: absolute; bottom: -1.3cqw; left: var(--cx, 22%); width: 2.4cqw; height: 1.8cqw;
+  background: #fbf7ee; clip-path: polygon(0 0, 100% 0, var(--ponta, 15%) 100%); }
+.balao.cima { transform-origin: var(--ox, 20%) 0; }
+.balao.cima::after { bottom: auto; top: -1.3cqw; clip-path: polygon(var(--ponta, 15%) 0, 100% 100%, 0 100%); }
+.balao.anjo { background: #fff6d8; box-shadow: 0 0 3cqw rgba(255, 220, 140, 0.8); }
+.balao.anjo::after { background: #fff6d8; }
+.balao.pensa { border-radius: 50% / 40%; }
+
+/* legenda curta (o que está acontecendo) */
+#legenda { position: absolute; left: 0; right: 0; bottom: 6cqw; text-align: center; padding: 0 8cqw; pointer-events: none;
+  font-size: clamp(15px, 2.5cqw, 36px); letter-spacing: 0.01em; text-shadow: 0 0.2cqw 1.2cqw #000, 0 0 3cqw #000; }
+#legenda span { display: inline-block; opacity: 0; transform: translateY(0.8cqw); transition: opacity 0.9s ease, transform 1.2s ease; }
+#legenda span.on { opacity: 1; transform: none; }
+#legenda span.grande { font-size: 1.6em; font-weight: 600; }
+
+/* celular em pé: o quadro fica no meio e a legenda vai para baixo dele */
+@media (orientation: portrait) {
+  #legenda { position: fixed; bottom: auto; top: calc(50% + 28.2vw + 22px); font-size: 19px; padding: 0 24px; }
+  #girar { display: block !important; }
+}
+
+/* barra fina de progresso + controles que aparecem ao tocar */
+#barra { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.08); }
+#barra i { display: block; height: 100%; width: 100%; background: #c9a45c; transform-origin: 0 0; transform: scaleX(0); }
+#controles { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
+  padding: 8px 12px; border-radius: 40px; background: rgba(20, 16, 12, 0.72); backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity 0.4s; pointer-events: none; font-family: -apple-system, system-ui, sans-serif; font-size: 14px; }
+body.mostrar #controles, body.pausado #controles { opacity: 1; pointer-events: auto; }
+#controles button { min-width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; font-size: 17px; }
+#controles button:hover { background: rgba(255, 255, 255, 0.1); }
+#controles a { color: #e8c98a; text-decoration: none; padding: 0 8px; font-size: 13px; }
+#girar { display: none; position: fixed; top: 18px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif;
+  font-size: 13px; color: rgba(243, 234, 216, 0.55); pointer-events: none; }
+
+/* abertura e fim */
+.tela { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; z-index: 5;
+  background: radial-gradient(ellipse at 50% 40%, rgba(60, 40, 18, 0.55), #000 70%); transition: opacity 0.8s; }
+.tela[hidden] { display: none; }
+.tela .sobre { letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; color: #c9a45c; font-family: -apple-system, system-ui, sans-serif; }
+.tela h1 { font-weight: 500; font-size: clamp(34px, 7vw, 76px); line-height: 1.05; margin: 14px 0 10px; }
+.tela p { color: rgba(243, 234, 216, 0.75); max-width: 30em; margin: 0 auto 26px; line-height: 1.5; }
+.tela .play { padding: 15px 30px; border-radius: 40px; background: linear-gradient(#ecd08f, #c9a45c); color: #1d1408;
+  font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 0 40px rgba(201, 164, 92, 0.35); }
+.tela .nota { margin-top: 18px; font-size: 13px; color: rgba(243, 234, 216, 0.5); font-family: -apple-system, system-ui, sans-serif; }
+.tela a { color: #e8c98a; }
+#carregando { position: fixed; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.15); border-top-color: #c9a45c; animation: gira 0.9s linear infinite; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+body.esperando #carregando { opacity: 1; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+#controles a { white-space: nowrap; }

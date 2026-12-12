@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>A Paixão em Cenas · Getsêmani</title>
+<meta name="description" content="O capítulo 13 de Vida de Jesus, Angústia no Getsêmani, como um pequeno filme.">
+<link rel="stylesheet" href="css/filme.css">
+</head>
+<body class="pausado">
+<main id="palco" aria-label="Filme">
+  <div id="quadro">
+    <div class="camada"></div>
+    <div class="camada"></div>
+    <div class="vinheta"></div>
+    <div class="grao"></div>
+    <div id="legenda" aria-live="polite"></div>
+    <div id="escuro"></div>
+  </div>
+</main>
+<div id="girar">Gire o celular para ver maior</div>
+<div id="carregando"></div>
+<div id="barra"><i></i></div>
+<nav id="controles" aria-label="Controles">
+  <button id="b-volta" aria-label="Tomada anterior">⟨</button>
+  <button id="b-play" aria-label="Pausar ou continuar">▶</button>
+  <button id="b-frente" aria-label="Próxima tomada">⟩</button>
+  <button id="b-som" aria-label="Som">🔊</button>
+  <button id="b-tela" aria-label="Tela cheia">⛶</button>
+  <a id="livro" target="_blank" rel="noopener">📖 ler no livro</a>
+</nav>
+
+<section id="inicio" class="tela">
+  <div>
+    <div class="sobre">A Paixão em cenas · <span id="cap-n"></span></div>
+    <h1 id="cap-t"></h1>
+    <p id="cap-d"></p>
+    <button id="comecar" class="play">▶ Assistir</button>
+    <div class="nota"><span id="duracao"></span> · com som · toque na tela para pausar</div>
+  </div>
+</section>
+
+<section id="tela-fim" class="tela" hidden>
+  <div>
+    <div class="sobre">Fim do capítulo 13</div>
+    <h1>Faça-se a Tua vontade.</h1>
+    <p>Ele escolheu o cálice, por você.</p>
+    <button id="de-novo" class="play">↺ Assistir de novo</button>
+    <div class="nota"><a id="livro2" target="_blank" rel="noopener">Ler o capítulo no livro</a></div>
+  </div>
+</section>
+<script type="module" src="js/filme.js"></script>
+</body>
+</html>
