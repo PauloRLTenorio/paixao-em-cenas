@@ -1,11 +1,11 @@
 # Vida de Jesus em Cenas (repo `paixao-em-cenas`)
 
-O livro *Vida de Jesus* (Ellen G. White, ID 1727) em **pequenos filmes**, capítulo por capítulo: imagens do Gemini, balões de fala, legendas curtas e trilha. Começou pela Seção 3 ("A Paixão de Cristo em Cenas"); o Paulo quer fazer o livro todo (13/12/2026). O cap. 12 fica para o fim da Seção 3.
+O livro *Vida de Jesus* (Ellen G. White, ID 1727) em **pequenos filmes**, capítulo por capítulo: imagens do Gemini, balões de fala, legendas curtas e trilha. Começou pela Parte 3 ("A Paixão de Cristo em Cenas"); o Paulo quer fazer o livro todo (13/12/2026). O cap. 12 fica para o fim da Parte 3.
 
 **Estado:** rascunho com `noindex` até o Paulo dizer "coloca em produção". Site: https://paulorltenorio.github.io/paixao-em-cenas/ · repo `PauloRLTenorio/paixao-em-cenas` (`main`, Pages).
 
 ## Estrutura
-- `index.html` (raiz): página "Vida de Jesus em Cenas" com as **3 seções do livro** (índice oficial: 1 Cristo vem ao mundo, caps. 1–4; 2 Jesus ao lado das pessoas, 5–11; 3 A paixão de Cristo, 12–23). Lista `SECOES` no próprio HTML: capítulo pronto = tem `url` e `img`.
+- `index.html` (raiz): página "Vida de Jesus em Cenas" com as **4 partes do livro**: 1 Cristo vem ao mundo, caps. 1–4; 2 Jesus ao lado das pessoas, 5–11; 3 A paixão de Cristo, 12–17; 4 Jesus traz esperança, 18–23 (a 4ª segundo o Paulo, 13/12/2026; o índice do site do EGW só marca 3). Lista `SECOES` no próprio HTML: capítulo pronto = tem `url` e `img`.
 - `img/capNN.webp`: miniatura 720x405 de cada capítulo pronto. `capa.jpg`: imagem para compartilhar.
 - `v2/`: o player (`v2/?cap=NN`), um `v2/js/capNN.js` por capítulo; ao publicar um capítulo novo, acrescentar o número em `CAPS` de `v2/js/filme.js` e a `url` em `SECOES`.
 - A v1 (pinturas de Tissot/Bloch, som sintetizado) saiu do ar em 13/12/2026 a pedido do Paulo; está no histórico do git (commit 7834c04 e anteriores).
