@@ -14,15 +14,19 @@ export const CAPITULO = {
 };
 
 export const TOMADAS = [
-  { q: ['c14-q01'], seg: [16.5], mus: 0.4, cam: [0.4, 0.5, 1.0, 0.45, 0.5, 1.08],
-    leg: [{ t: 0.4, d: 4.3, txt: 'Jesus Se adiantou para encontrar a multidão.' }],
-    bal: [{ t: 5.0, d: 2.8, txt: 'A quem buscais?', x: 0.31, y: 0.4, lado: 'd' },
-          { t: 8.2, d: 3.0, txt: 'A Jesus, o Nazareno.', x: 0.56, y: 0.47, lado: 'd' },
-          { t: 11.6, d: 3.0, txt: 'Sou Eu.', x: 0.31, y: 0.4, lado: 'd' }] },
+  { v: 'c14-t01-encontro', ini: 0, fim: 10, mus: 0.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.02],
+    leg: [{ t: 0.4, d: 4.8, txt: 'Jesus Se adiantou para encontrar a multidão.' }],
+    bal: [{ t: 6.0, d: 3.4, txt: 'A quem buscais?', x: 0.54, y: 0.22, lado: 'd' }] },
 
-  { q: ['c14-q02-luz', 'c14-q03-01'], seg: [6.5, 6.8], mus: 0.75, fusao: 1.0, cam: [0.5, 0.45, 1.0, 0.5, 0.5, 1.08],
-    leg: [{ t: 0.4, d: 5.6, txt: 'O anjo que O confortara colocou-se entre Ele e a multidão.' },
-          { t: 6.6, d: 5.0, txt: 'A luz divina fez a multidão cair por terra.' }] },
+  { q: ['c14-q01'], seg: [9.0], mus: 0.4, fusao: 1.0, cam: [0.45, 0.5, 1.04, 0.45, 0.5, 1.08],
+    bal: [{ t: 0.8, d: 3.2, txt: 'A Jesus, o Nazareno.', x: 0.56, y: 0.47, lado: 'd' },
+          { t: 4.6, d: 3.4, txt: 'Sou Eu.', x: 0.31, y: 0.4, lado: 'd' }] },
+
+  { v: 'c14-t02-luz', ini: 0, fim: 10, mus: 0.75, fusao: 1.0, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.02],
+    leg: [{ t: 0.5, d: 5.6, txt: 'O anjo que O confortara colocou-se entre Ele e a multidão.' }] },
+
+  { q: ['c14-q03-01'], seg: [7.0], mus: 0.75, fusao: 1.0, cam: [0.5, 0.45, 1.0, 0.5, 0.5, 1.06],
+    leg: [{ t: 0.4, d: 5.0, txt: 'A luz divina fez a multidão cair por terra.' }] },
 
   { q: ['c14-q03-02'], seg: [12.0], mus: 0.4, fusao: 1.2, cam: [0.5, 0.4, 1.0, 0.5, 0.4, 1.06],
     leg: [{ t: 0.4, d: 4.6, txt: 'Jesus poderia ter fugido, mas ficou ali, calmo.' }],
@@ -70,11 +74,11 @@ export const TOMADAS = [
     leg: [{ t: 0.4, d: 5.6, txt: 'Na sala da guarda, zombaram dEle e Lhe bateram no rosto.' },
           { t: 6.4, d: 4.4, txt: 'Os anjos registravam cada insulto.' }] },
 
-  { q: ['c14-q14-moedas'], seg: [11.5], mus: 0.6, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.07],
-    leg: [{ t: 0.4, d: 5.3, txt: 'Judas voltou e atirou as moedas aos pés do sacerdote.' }],
-    bal: [{ t: 6.1, d: 3.7, txt: 'Ele é inocente! Poupa-O, Caifás!', x: 0.54, y: 0.3, lado: 'd' }] },
+  { v: 'c14-t14-moedas', ini: 0, fim: 10, mus: 0.6, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.02],
+    leg: [{ t: 0.3, d: 4.5, txt: 'Judas atirou as moedas aos pés do sacerdote.' }],
+    bal: [{ t: 5.0, d: 3.8, txt: 'Ele é inocente! Poupa-O, Caifás!', x: 0.44, y: 0.4, lado: 'e' }] },
 
-  { q: ['c14-q15-01', 'c14-q15-02'], seg: [6.5, 11.5], mus: 0.4, fusao: 1.2, cam: [0.55, 0.45, 1.0, 0.55, 0.4, 1.06],
+  { q: ['c14-q15-01', 'c14-q15-02'], seg: [6.5, 11.5], mus: 0.4, fusao: 0.8, cam: [0.55, 0.45, 1.0, 0.55, 0.4, 1.06],
     leg: [{ t: 0.4, d: 5.9, txt: 'Depois, lançou-se aos pés de Jesus e implorou que Ele Se livrasse.' },
           { t: 6.9, d: 4.0, txt: 'Jesus olhou-o com piedade.' }],
     bal: [{ t: 11.2, d: 5.0, txt: 'Para isso nasci e para isso vim ao mundo.', x: 0.47, y: 0.3, lado: 'e' }] },
