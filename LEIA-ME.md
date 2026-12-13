@@ -14,10 +14,11 @@ O livro *Vida de Jesus* (Ellen G. White, ID 1727) em **pequenos filmes**, capít
 Ver a memória `feedback-filmes-em-cenas`: livro ao pé da letra, revisão UX com prints (computador e celular em pé) depois de cada imagem/vídeo, balões em `#baloes` com `cel:` para o celular em pé, tempo de leitura conferido com `_trabalho/ferramentas/checa-tempos.mjs`. Para testar vídeos com salto de tempo, usar o servidor com Range (`_trabalho/ferramentas/servidor-range.py`, config "paixao-range", porta 8793).
 
 ## v2 — filme (12/12/2026)
-`v2/` é o formato novo, pedido pelo Paulo: filme 16:9 que toca sozinho, com vídeos e sequências de quadros do Gemini, balões de fala de gibi, legendas curtas e trilha do Gemini (sem som sintetizado). Prontos: caps. 13, 14 e 15 (15 em 13/12/2026, ainda com a trilha do 14).
+`v2/` é o formato novo, pedido pelo Paulo: filme 16:9 que toca sozinho, com vídeos e sequências de quadros do Gemini, balões de fala de gibi, legendas curtas e trilha do Gemini (sem som sintetizado). Prontos: caps. 13, 14 e 15 (15 em 13/12/2026, com trilha própria).
 - `v2/js/roteiro.js`: as tomadas (vídeo `v` ou quadros `q` + `seg`, balões `bal` com x/y na boca de quem fala, legendas `leg`, volume da música `mus`).
 - `v2/js/filme.js`: o player. `PX.ver(i, seg)` no console mostra uma tomada parada, para conferir.
 - Originais em `_trabalho/v2/` (fora do git); `_trabalho/ferramentas/midia-v2.sh` converte para `v2/media/`.
+- **Balões (13/12/2026):** a posição sai de `_trabalho/ferramentas/baloes.py` (acha as cabeças com o Vision do macOS via `cabecas.sh`, mede os balões no navegador e escolhe o lugar sem cobrir rosto, com a ponta em quem fala, para computador e celular em pé). Conferir todos com prints depois.
 - Cap. 15 em diante: o `capNN.js` é gerado por `_trabalho/geraNN.py` (texto, quadros e posição dos balões; os tempos saem da regra 1,5 s + 0,33 s/palavra). Editar o .py e rodar de novo.
 - Gemini: quando o botão Baixar falhar (limite de ~3 por aba) ou aparecer "tráfego incomum", dá para salvar a imagem pela própria aba (sobrepor a imagem em tela cheia e capturar: sai em 1456x818).
 - Ao mudar o roteiro, subir o `?v=` em `index.html` e no import do `filme.js` (cache do navegador).
