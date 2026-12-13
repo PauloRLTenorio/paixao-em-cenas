@@ -1,11 +1,15 @@
 // A Paixão em Cenas — v2. Um filme contínuo: tomadas de vídeo (com o som delas) e sequências de quadros,
 // em fusão; balões de fala presos a quem fala; legendas curtas; trilha musical por baixo, que abaixa nas falas.
-import { CAPITULO, TOMADAS } from './roteiro.js?v=7';
+// capítulo pela URL: ?cap=14 (sem nada = 13). Cada capítulo tem o seu js/capNN.js
+const CAPS = [13, 14];
+const pedido = Number(new URLSearchParams(location.search).get('cap'));
+const NCAP = CAPS.includes(pedido) ? pedido : 13;
+const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=9`);
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), legenda = $('#legenda'), barraI = $('#barra i');
 const camadas = [...document.querySelectorAll('.camada')];
-const VERSAO = '?v=3';                  // mude ao trocar arquivos em media/, para o navegador não usar o antigo guardado
+const VERSAO = '?v=4';                  // mude ao trocar arquivos em media/, para o navegador não usar o antigo guardado
 const FUSAO = 0.9;                         // segundos de fusão entre tomadas
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const suave = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -70,9 +74,33 @@ function montar(cm, t) {
     el.style.setProperty('--cx', esq ? '1.8cqw' : 'calc(100% - 4.2cqw)');
     el.style.setProperty('--ponta', esq ? '10%' : '90%');
     el.style.setProperty('--ox', esq ? '0%' : '100%');
-    quadro.appendChild(el); return { b, el };
+    quadro.appendChild(el); const o = { b, el }; caberNaTela(o); return o;
   });
 }
+// em tela pequena (celular) o balão fica mais largo que o previsto: puxa-o para dentro da tela
+// e move a ponta para que continue apontando para quem fala
+function caberNaTela({ b, el }) {
+  const W = quadro.clientWidth; if (!W) return;
+  const esq = b.lado ? b.lado === 'd' : b.x < 0.6;
+  // largura natural do balão (sem a borda da tela apertando), depois fixa
+  el.style.width = ''; el.style.left = '0px'; el.style.right = 'auto';
+  const w = el.offsetWidth; el.style.width = `${w}px`;
+  const ax = b.x * W, base = esq ? ax - 0.03 * W : ax + 0.03 * W - w, m = Math.max(4, W * 0.012);
+  const nl = Math.max(m, Math.min(base, W - w - m));
+  el.style.left = `${nl}px`;
+  if (Math.abs(nl - base) < 1) {
+    el.style.setProperty('--cx', esq ? '1.8cqw' : 'calc(100% - 4.2cqw)');
+    el.style.setProperty('--ponta', esq ? '10%' : '90%');
+    el.style.setProperty('--ox', esq ? '0%' : '100%');
+    return;
+  }
+  const tw = W * 0.024;
+  const cx = Math.max(tw * 0.5, Math.min(ax - nl - tw / 2, w - tw * 1.5));
+  el.style.setProperty('--cx', `${cx}px`);
+  el.style.setProperty('--ponta', `${Math.max(0, Math.min(100, ((ax - nl - cx) / tw) * 100))}%`);
+  el.style.setProperty('--ox', `${((ax - nl) / w) * 100}%`);
+}
+addEventListener('resize', () => camadas.forEach((c) => (c.balos || []).forEach(caberNaTela)));
 function limpar(cm) {
   if (cm.vid) { cm.vid.pause(); cm.vid.removeAttribute('src'); cm.vid.load(); }
   (cm.balos || []).forEach((x) => x.el.remove()); cm.balos = null; cm.innerHTML = ''; cm.t = null;
@@ -133,7 +161,11 @@ function quadroDaTomada(cm, e) {
     cm.imgs.forEach((im, j) => { im.style.opacity = j === k ? 1 : (j === k + 1 ? a : (j < k && j === cm.imgs.length - 1 ? 1 : 0)); });
     if (k >= cm.imgs.length) cm.imgs[cm.imgs.length - 1].style.opacity = 1;
   }
-  (cm.balos || []).forEach(({ b, el }) => el.classList.toggle('on', e >= b.t && e < b.fim));
+  (cm.balos || []).forEach((o) => {
+    const on = e >= o.b.t && e < o.b.fim;
+    if (on && !o.el.classList.contains('on')) caberNaTela(o);   // mede de novo na hora de aparecer (fontes já carregadas)
+    o.el.classList.toggle('on', on);
+  });
 }
 
 function falas(t, e) {
@@ -225,6 +257,12 @@ $('#cap-n').textContent = `Capítulo ${CAPITULO.n}`;
 $('#cap-t').textContent = CAPITULO.titulo;
 $('#cap-d').textContent = CAPITULO.descricao;
 $('#livro').href = CAPITULO.livro; $('#livro2').href = CAPITULO.livro;
+document.title = `A Paixão em Cenas · ${CAPITULO.titulo}`;
+$('#fim-n').textContent = `Fim do capítulo ${CAPITULO.n}`;
+$('#fim-t').textContent = CAPITULO.fim?.titulo || '';
+$('#fim-d').textContent = CAPITULO.fim?.texto || '';
+const prox = CAPS[CAPS.indexOf(NCAP) + 1];
+if (prox) { const a = $('#proximo'); a.href = `?cap=${prox}`; a.hidden = false; }
 $('#duracao').textContent = `≈ ${Math.round(total / 60)} min`;
 // pré-carrega o 1º vídeo
 montar(camadas[0], TOMADAS[0]);

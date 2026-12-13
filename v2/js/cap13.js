@@ -12,6 +12,7 @@ export const CAPITULO = {
   livro: L + '640#640',
   trilha: 'trilha13a.mp3',
   volTrilha: 0.55,
+  fim: { titulo: 'Faça-se a Tua vontade.', texto: 'Ele escolheu o cálice, por você.' },
 };
 
 export const TOMADAS = [
