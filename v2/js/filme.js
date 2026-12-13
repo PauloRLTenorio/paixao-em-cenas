@@ -1,10 +1,11 @@
 // A Paixão em Cenas — v2. Um filme contínuo: tomadas de vídeo (com o som delas) e sequências de quadros,
 // em fusão; balões de fala presos a quem fala; legendas curtas; trilha musical por baixo, que abaixa nas falas.
-import { CAPITULO, TOMADAS } from './roteiro.js?v=2';
+import { CAPITULO, TOMADAS } from './roteiro.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), legenda = $('#legenda'), barraI = $('#barra i');
 const camadas = [...document.querySelectorAll('.camada')];
+const VERSAO = '?v=3';                  // mude ao trocar arquivos em media/, para o navegador não usar o antigo guardado
 const FUSAO = 0.9;                         // segundos de fusão entre tomadas
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const suave = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -21,7 +22,7 @@ TOMADAS.forEach((t) => {
 let ctx = null, ganho = null, trilha = null;
 function prepararTrilha() {
   if (ctx || !CAPITULO.trilha) return;
-  trilha = new Audio(`media/${CAPITULO.trilha}`); trilha.loop = true; trilha.preload = 'auto'; trilha.crossOrigin = 'anonymous';
+  trilha = new Audio(`media/${CAPITULO.trilha}${VERSAO}`); trilha.loop = true; trilha.preload = 'auto'; trilha.crossOrigin = 'anonymous';
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   ganho = ctx.createGain(); ganho.gain.value = 0;
   ctx.createMediaElementSource(trilha).connect(ganho).connect(ctx.destination);
@@ -38,17 +39,18 @@ function montar(cm, t) {
   const mov = document.createElement('div'); mov.className = 'mov'; cm.appendChild(mov); cm.mov = mov;
   if (t.v) {
     const v = document.createElement('video');
-    v.src = `media/${t.v}.mp4#t=${t.ini || 0}`; v.playsInline = true; v.preload = 'auto'; v.muted = !somLigado; v.volume = t.vol ?? 1;
+    v.src = `media/${t.v}.mp4${VERSAO}#t=${t.ini || 0}`; v.playsInline = true; v.preload = 'auto'; v.muted = !somLigado; v.volume = t.vol ?? 1;
     v.setAttribute('playsinline', ''); mov.appendChild(v); cm.vid = v;
   } else {
-    cm.imgs = t.q.map((n) => { const im = document.createElement('img'); im.src = `media/${n}.webp`; im.alt = ''; mov.appendChild(im); return im; });
+    cm.imgs = t.q.map((n) => { const im = document.createElement('img'); im.src = `media/${n}.webp${VERSAO}`; im.alt = ''; mov.appendChild(im); return im; });
   }
   cm.balos = (t.bal || []).map((b) => {
     const el = document.createElement('div');
     el.className = 'balao' + (b.cima ? ' cima' : '') + (b.quem === 'anjo' ? ' anjo' : '');
     el.textContent = b.txt;
     // (x, y) = onde fica a boca de quem fala; o balão se abre acima (ou abaixo, com "cima") e a ponta aponta para lá
-    const esq = b.x < 0.6;
+    // lado: 'd' = balão se abre para a direita do ponto, 'e' = para a esquerda (para não cobrir o rosto)
+    const esq = b.lado ? b.lado === 'd' : b.x < 0.6;
     el.style.left = esq ? `calc(${b.x * 100}% - 3cqw)` : 'auto';
     el.style.right = esq ? 'auto' : `calc(${(1 - b.x) * 100}% - 3cqw)`;
     if (b.cima) el.style.top = `calc(${b.y * 100}% + 2.4cqw)`; else el.style.bottom = `calc(${(1 - b.y) * 100}% + 2.4cqw)`;
@@ -71,24 +73,34 @@ function iniciar(i) {
   const cm = camadas[ativa], t = TOMADAS[i];
   idx = i; cm.e = 0; proxPronta = false;
   cm.style.setProperty('--fusao', (t.fusao ?? FUSAO) + 's'); cm.classList.add('on');
-  if (cm.vid) { cm.vid.currentTime = t.ini || 0; if (tocando) cm.vid.play().catch(() => {}); }
+  if (cm.vid) { cm.vid.currentTime = t.ini || 0; if (tocando) tocarVideo(cm.vid); }
   volumeTrilha(t.mus ?? 0.6, t.musSeg ?? 2);
   location.replace('#' + (i + 1));
-  // já monta a próxima na outra camada, para carregar
-  const prox = TOMADAS[i + 1], outra = camadas[1 - ativa];
-  if (prox) { limpar(outra); montar(outra, prox); }
 }
+// toca o vídeo; se o navegador recusar com som (iPhone/Safari), toca sem som em vez de travar
+function tocarVideo(v) {
+  if (!v) return;
+  v.play().catch(() => { if (!tocando) return; v.muted = true; v.play().catch(() => {}); });
+}
+// deixa a próxima tomada montada (e carregando) na camada que não está à vista
+function prepararProxima() {
+  const prox = TOMADAS[idx + 1], outra = camadas[1 - ativa];
+  if (prox && outra.t !== prox && !outra.classList.contains('on')) { limpar(outra); montar(outra, prox); }
+}
+// passa para a próxima tomada: a nova surge por cima enquanto a velha some; só depois a velha recebe a seguinte
 function trocar() {
-  const velha = camadas[ativa]; ativa = 1 - ativa;
-  const t = TOMADAS[idx + 1];
+  const velha = camadas[ativa], t = TOMADAS[idx + 1];
+  ativa = 1 - ativa;
+  if (camadas[ativa].t !== t) { limpar(camadas[ativa]); montar(camadas[ativa], t); }
   iniciar(idx + 1);
   velha.classList.remove('on');
-  setTimeout(() => { if (velha !== camadas[ativa]) limpar(velha); }, ((t.fusao ?? FUSAO) + 0.2) * 1000);
+  const n = idx;
+  setTimeout(() => { if (idx === n && velha !== camadas[ativa]) prepararProxima(); }, ((t.fusao ?? FUSAO) + 0.2) * 1000);
 }
 function irPara(i) {
   i = clamp(i, 0, TOMADAS.length - 1);
   camadas.forEach((c) => { c.classList.remove('on'); limpar(c); });
-  ativa = 0; montar(camadas[0], TOMADAS[i]); iniciar(i);
+  ativa = 0; montar(camadas[0], TOMADAS[i]); iniciar(i); prepararProxima();
 }
 
 // ---------- quadro a quadro ----------
@@ -122,7 +134,9 @@ function falas(t, e) {
 
 function laco(agora) {
   const dt = Math.min(0.25, (agora - ultimo) / 1000); ultimo = agora;
-  const cm = camadas[ativa], t = cm.t;
+  let cm = camadas[ativa];
+  if (!cm.t && idx >= 0 && $('#inicio').hidden && $('#tela-fim').hidden) { montar(cm, TOMADAS[idx]); iniciar(idx); }
+  const t = cm.t;
   if (t) {
     if (!cm.vid && tocando) cm.e = (cm.e || 0) + dt;
     const e = tempoDe(cm);
@@ -142,7 +156,7 @@ function laco(agora) {
 function tocar(sim) {
   tocando = sim; document.body.classList.toggle('pausado', !sim);
   const cm = camadas[ativa];
-  if (cm.vid) sim ? cm.vid.play().catch(() => {}) : cm.vid.pause();
+  if (cm.vid) sim ? tocarVideo(cm.vid) : cm.vid.pause();
   if (trilha) sim ? trilha.play().catch(() => {}) : trilha.pause();
   $('#b-play').textContent = sim ? '❚❚' : '▶';
 }

@@ -1,6 +1,7 @@
 // Capítulo 13 — Angústia no Getsêmani (Vida de Jesus, EGW 1727), como filme.
 // v: vídeo (media/<v>.mp4, de ini a fim, com o som dele) · q: quadros (media/<q>.webp), seg = segundos de cada quadro
-// leg: legenda curta { t, d, txt } · bal: balão de fala { t, d, txt, x, y } (x, y = perto da boca de quem fala, em fração do quadro)
+// leg: legenda curta { t, d, txt } · bal: balão de fala { t, d, txt, x, y, lado } (x, y = ao lado da boca de quem fala, em fração do quadro;
+//   lado 'e'/'d' = o balão se abre para a esquerda/direita desse ponto). O balão NUNCA pode cobrir um rosto.
 // mus: volume da trilha nessa tomada (0 = silêncio) · cam: [x0, y0, zoom0, x1, y1, zoom1]
 const L = 'https://m.egwwritings.org/pt/book/1727.';
 
@@ -25,8 +26,8 @@ export const TOMADAS = [
     leg: [{ t: 5.6, d: 4.2, txt: 'Caiu com o rosto em terra.' }] },
 
   { q: ['q05-01', 'q05-02', 'q05-03', 'q05-04', 'q05-05'], seg: [2.8, 2.6, 2.8, 5.2, 5.6], mus: 0.6, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.07],
-    bal: [{ t: 8.6, d: 4.8, txt: 'Meu Pai, se possível, passe de Mim este cálice!', x: 0.63, y: 0.3 },
-          { t: 13.7, d: 5.2, txt: 'Todavia, não seja como Eu quero, e sim como Tu queres.', x: 0.5, y: 0.42 }] },
+    bal: [{ t: 8.6, d: 4.8, txt: 'Meu Pai, se possível, passe de Mim este cálice!', x: 0.34, y: 0.34, lado: 'e' },
+          { t: 13.7, d: 5.2, txt: 'Todavia, não seja como Eu quero, e sim como Tu queres.', x: 0.68, y: 0.42, lado: 'd' }] },
 
   { q: ['q06-01', 'q06-02', 'q06-03', 'q06-04'], seg: [3.2, 3, 4.8, 5.4], mus: 0.4, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.6, 0.4, 1.06],
     leg: [{ t: 0.4, d: 3, txt: 'Voltou aos discípulos. Dormiam.' }],
@@ -38,7 +39,7 @@ export const TOMADAS = [
           { t: 3.9, d: 3.6, txt: 'Trevas. Ele não sentia mais a presença do Pai.' },
           { t: 7.7, d: 4.2, txt: 'Viu o sofrimento de um mundo inteiro, perdido.' },
           { t: 13.4, d: 4.4, txt: 'E decidiu: salvar, custe o que custar.', grande: false }],
-    bal: [{ t: 12.0, d: 3.6, txt: 'Faça-se a Tua vontade.', x: 0.47, y: 0.4 }] },
+    bal: [{ t: 12.0, d: 3.6, txt: 'Faça-se a Tua vontade.', x: 0.46, y: 0.38, lado: 'e' }] },
 
   { q: ['q11-01'], seg: [5.2], mus: 0.25, fusao: 1.4, cam: [0.5, 0.5, 1.12, 0.5, 0.55, 1.0],
     leg: [{ t: 0.6, d: 4.2, txt: 'Caiu. Completamente só.' }] },
@@ -49,8 +50,8 @@ export const TOMADAS = [
   { q: ['q11-02'], seg: [4.6], mus: 0.35, musSeg: 3, fusao: 1.6, cam: [0.5, 0.5, 1.0, 0.55, 0.5, 1.1],
     leg: [{ t: 0.8, d: 3.6, txt: 'Então, uma luz desceu do Céu.' }] },
 
-  { v: 't13-anjo', ini: 0, fim: 10, mus: 0.7, musSeg: 2, cam: [0.5, 0.5, 1.0, 0.52, 0.45, 1.05],
-    bal: [{ t: 6.3, d: 3.6, txt: 'Venceste! Milhões estarão Contigo.', x: 0.66, y: 0.24, quem: 'anjo' }] },
+  { v: 't13-anjo', ini: 0, fim: 10, mus: 0.7, musSeg: 2, cam: [0.5, 0.5, 1.0, 0.5, 0.4, 1.04],
+    bal: [{ t: 6.3, d: 3.6, txt: 'Venceste! Milhões estarão Contigo.', x: 0.6, y: 0.34, lado: 'd', quem: 'anjo' }] },
 
   { q: ['q14-01', 'q14-02'], seg: [4.4, 5.2], mus: 0.75, fusao: 1.4, cam: [0.55, 0.45, 1.0, 0.55, 0.4, 1.1],
     leg: [{ t: 0.8, d: 4.6, txt: 'O rosto manchado de sangue agora refletia a paz do Céu.' }] },
