@@ -2,82 +2,85 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="A Paixão em Cenas: os capítulos 12 a 17 de Vida de Jesus contados em imagens, luz e som — da última Páscoa à ressurreição.">
 <meta name="theme-color" content="#0b0907">
-<meta property="og:title" content="A Paixão em Cenas">
-<meta property="og:description" content="Da última Páscoa à ressurreição, em imagens, luz e som.">
+<title>Vida de Jesus em Cenas</title>
+<meta name="description" content="O livro Vida de Jesus, de Ellen G. White, contado em pequenos filmes: imagens, balões de fala, legendas e música.">
+<meta property="og:title" content="Vida de Jesus em Cenas">
+<meta property="og:description" content="O livro Vida de Jesus em pequenos filmes, capítulo por capítulo.">
 <meta property="og:image" content="https://paulorltenorio.github.io/paixao-em-cenas/capa.jpg">
-<title>A Paixão em Cenas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0907'/%3E%3Cpath d='M50 18v64M32 38h36' stroke='%23e8c98a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/filme.css?v=1">
+<style>
+  :root { --bg: #0b0907; --tinta: #f3ead8; --suave: rgba(243, 234, 216, 0.66); --ouro: #e8c98a; --ouro2: #c9a45c; --linha: rgba(232, 201, 138, 0.22); --card: #16120d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tinta); font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  .pagina { max-width: 980px; margin: 0 auto; padding: 44px 18px 60px; }
+  .sobre { letter-spacing: 0.28em; text-transform: uppercase; font: 600 12px/1.4 -apple-system, system-ui, sans-serif; color: var(--ouro2); }
+  h1 { font-weight: 500; font-size: clamp(36px, 7vw, 64px); line-height: 1.05; margin: 12px 0 12px; }
+  .intro { color: var(--suave); max-width: 36em; margin: 0 0 34px; }
+  details.secao { border-top: 1px solid var(--linha); padding: 6px 0; }
+  details.secao:last-of-type { border-bottom: 1px solid var(--linha); }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 16px 4px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '▸'; color: var(--ouro); transition: transform 0.2s; display: inline-block; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  summary h2 { margin: 0; font-weight: 500; font-size: clamp(22px, 4vw, 30px); }
+  summary .info { color: var(--suave); font: 14px/1.4 -apple-system, system-ui, sans-serif; }
+  summary .selo { margin-left: auto; font: 700 11px/1 -apple-system, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; background: rgba(232, 201, 138, 0.12); color: var(--ouro); }
+  .caps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+  .cap { display: flex; flex-direction: column; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--card); color: inherit; text-decoration: none; }
+  a.cap { transition: transform 0.15s, border-color 0.15s; }
+  a.cap:hover { transform: translateY(-2px); border-color: var(--ouro); }
+  a.cap:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+  .cap img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .cap .corpo { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .cap .n { font: 600 12px/1.4 -apple-system, system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ouro2); }
+  .cap h3 { margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25; }
+  .cap .abrir { margin-top: auto; padding-top: 8px; font: 700 14px/1.4 -apple-system, system-ui, sans-serif; color: var(--ouro); }
+  .cap.breve { opacity: 0.55; }
+  .cap.breve .corpo { padding: 14px 16px; }
+  .cap.breve .abrir { color: var(--suave); font-weight: 500; }
+  .rodape { margin-top: 34px; color: var(--suave); font: 13px/1.5 -apple-system, system-ui, sans-serif; text-align: center; }
+  .rodape a { color: var(--ouro); }
+  @media (prefers-reduced-motion: reduce) { a.cap { transition: none; } a.cap:hover { transform: none; } }
+</style>
 </head>
 <body>
-<div id="palco" aria-label="Filme: a Paixão de Cristo em imagens">
-  <div class="camada"><div class="fundo"></div><img alt="" draggable="false" hidden><div class="svgbox"></div></div>
-  <div class="camada"><div class="fundo"></div><img alt="" draggable="false" hidden><div class="svgbox"></div></div>
-  <canvas id="fx-mult"></canvas><canvas id="fx-luz"></canvas><canvas id="fx-norm"></canvas>
-  <div class="vinheta"></div><div class="grao"></div>
-  <div id="abertura" aria-live="polite"></div>
-  <div id="falas" aria-live="polite"></div>
-  <div id="piscar" aria-hidden="true"></div>
-</div>
+<main class="pagina">
+  <div class="sobre">Ellen G. White · Vida de Jesus</div>
+  <h1>Vida de Jesus em Cenas</h1>
+  <p class="intro">O livro <em>Vida de Jesus</em> contado em pequenos filmes, capítulo por capítulo: imagens, balões de fala, legendas curtas e música. Cada filme toca sozinho; toque na tela para pausar.</p>
 
-<div id="barras" aria-label="Capítulos"></div>
+  <div id="secoes"></div>
 
-<div id="controles">
-  <a id="ref" target="_blank" rel="noopener noreferrer" hidden title="Ler este trecho no livro">📖 <span></span></a>
-  <div class="botoes">
-    <button id="btn-ant" aria-label="Cena anterior">⟨</button>
-    <button id="btn-play" aria-label="Pausar">❚❚</button>
-    <button id="btn-prox" aria-label="Próxima cena">⟩</button>
-    <button id="btn-som" aria-label="Ligar som">🔇</button>
-    <button id="btn-menu" aria-label="Capítulos e opções">☰</button>
-    <button id="btn-tela" aria-label="Tela cheia">⛶</button>
-  </div>
-</div>
-
-<section id="inicio">
-  <div class="inicio-luz" aria-hidden="true"></div>
-  <div class="inicio-conteudo">
-    <p class="sobre">Vida de Jesus · cap. 12–17</p>
-    <h1>A Paixão<span>em cenas</span></h1>
-    <p class="lema">Da última Páscoa à ressurreição — em imagens, luz e som.</p>
-    <div class="acoes">
-      <button id="ver-som" class="principal">▶ Assistir com som</button>
-      <button id="ver-mudo">Assistir sem som</button>
-    </div>
-    <p class="duracao"><span id="duracao"></span> · toca sozinho; toque para pausar</p>
-    <p class="ou">ou comece por um capítulo</p>
-    <div id="inicio-caps" class="caps"></div>
-  </div>
-</section>
-
-<div id="dica" hidden><span>⟲ toque à esquerda volta</span><span>toque no meio pausa</span><span>toque à direita avança ⟳</span><span>segure para parar e olhar</span></div>
-
-<section id="menu" hidden role="dialog" aria-label="Capítulos e opções">
-  <div class="menu-caixa">
-    <h2>Capítulos</h2>
-    <div id="menu-caps" class="caps"></div>
-    <label class="opcao"><input type="checkbox" id="chk-calmo"> Menos movimento (sem tremor nem clarões)</label>
-    <p><a class="link-livro" target="_blank" rel="noopener noreferrer">📖 Ler os capítulos no livro <i>Vida de Jesus</i></a></p>
-    <p><a href="https://paulorltenorio.github.io/estudos-biblicos/">← Outros estudos</a></p>
-    <p id="creditos" class="creditos"></p>
-    <button id="menu-fechar" class="principal">Continuar ▶</button>
-  </div>
-</section>
-
-<section id="tela-fim" hidden>
-  <h2>Ele vive.</h2>
-  <p>E voltará para buscar os Seus.</p>
-  <div class="acoes">
-    <button id="de-novo" class="principal">↺ Assistir de novo</button>
-    <a class="link-livro botao" target="_blank" rel="noopener noreferrer">📖 Ler no livro</a>
-    <a class="botao" href="https://paulorltenorio.github.io/estudos-biblicos/">Outros estudos</a>
-  </div>
-</section>
-
-<script type="module" src="js/filme.js?v=1"></script>
+  <p class="rodape">Em construção: os capítulos vão sendo acrescentados aos poucos.<br>
+    <a href="https://m.egwwritings.org/pt/book/1727" target="_blank" rel="noopener">Ler o livro <em>Vida de Jesus</em> no site do EGW</a> ·
+    <a href="https://paulorltenorio.github.io/estudos-biblicos/">Todos os estudos bíblicos</a></p>
+</main>
+<script>
+  // As 3 seções do livro (índice oficial). Capítulo pronto = tem "url". Para publicar um novo, acrescente url (e img).
+  const SECOES = [
+    { titulo: 'Cristo vem ao mundo', n: 1, caps: [[1, 'O nascimento de Jesus'], [2, 'A visita dos magos'], [3, 'A infância de Jesus'], [4, 'Conflitos da vida diária']] },
+    { titulo: 'Jesus ao lado das pessoas', n: 2, caps: [[5, 'Buscando força do alto'], [6, 'Milagres de Cristo'], [7, 'Os ensinos de Cristo'], [8, 'Jesus também descansava'], [9, 'O bom pastor'], [10, 'O príncipe da paz'], [11, 'Jesus reprova a corrupção']] },
+    { titulo: 'A Paixão de Cristo em Cenas', n: 3, aberta: true, caps: [
+      [12, 'A última Páscoa'],
+      [13, 'Angústia no Getsêmani', 'v2/?cap=13', 'img/cap13.webp'],
+      [14, 'Traição e prisão de Jesus', 'v2/?cap=14', 'img/cap14.webp'],
+      [15, 'O julgamento de Cristo'], [16, 'A glória do Calvário'], [17, 'Ressurreição e vitória'], [18, '“Não temais”'],
+      [19, '“Paz seja convosco!”'], [20, 'A ascensão triunfal'], [21, 'Quando Cristo voltará?'], [22, 'O juízo final'], [23, 'A eterna felicidade']] },
+  ];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('secoes').innerHTML = SECOES.map((s) => {
+    const prontos = s.caps.filter((c) => c[2]).length;
+    const ini = s.caps[0][0], fim = s.caps.at(-1)[0];
+    const selo = prontos ? `${prontos} de ${s.caps.length} prontos` : 'em breve';
+    const itens = s.caps.map(([n, t, url, img]) => url
+      ? `<li><a class="cap" href="${url}">${img ? `<img src="${img}" alt="" width="720" height="405" loading="lazy">` : ''}<div class="corpo"><span class="n">Capítulo ${n}</span><h3>${esc(t)}</h3><span class="abrir">▶ Assistir</span></div></a></li>`
+      : `<li><div class="cap breve"><div class="corpo"><span class="n">Capítulo ${n}</span><h3>${esc(t)}</h3><span class="abrir">em breve</span></div></div></li>`).join('');
+    return `<details class="secao"${s.aberta ? ' open' : ''}><summary><h2>${esc(s.titulo)}</h2><span class="info">Seção ${s.n} · caps. ${ini}–${fim}</span><span class="selo">${selo}</span></summary><ul class="caps">${itens}</ul></details>`;
+  }).join('');
+</script>
+<noscript><p style="text-align:center"><a href="v2/?cap=13" style="color:#e8c98a">Capítulo 13</a> · <a href="v2/?cap=14" style="color:#e8c98a">Capítulo 14</a></p></noscript>
 </body>
 </html>

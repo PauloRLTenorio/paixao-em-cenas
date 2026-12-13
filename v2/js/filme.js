@@ -4,7 +4,7 @@
 const CAPS = [13, 14];
 const pedido = Number(new URLSearchParams(location.search).get('cap'));
 const NCAP = CAPS.includes(pedido) ? pedido : 13;
-const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=13`);
+const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=14`);
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), baloes = $('#baloes'), legenda = $('#legenda'), barraI = $('#barra i');
@@ -278,7 +278,7 @@ $('#cap-n').textContent = `Capítulo ${CAPITULO.n}`;
 $('#cap-t').textContent = CAPITULO.titulo;
 $('#cap-d').textContent = CAPITULO.descricao;
 $('#livro').href = CAPITULO.livro; $('#livro2').href = CAPITULO.livro;
-document.title = `A Paixão em Cenas · ${CAPITULO.titulo}`;
+document.title = `Cap. ${CAPITULO.n}: ${CAPITULO.titulo} · Vida de Jesus em Cenas`;
 $('#fim-n').textContent = `Fim do capítulo ${CAPITULO.n}`;
 $('#fim-t').textContent = CAPITULO.fim?.titulo || '';
 $('#fim-d').textContent = CAPITULO.fim?.texto || '';

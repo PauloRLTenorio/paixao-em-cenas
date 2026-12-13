@@ -86,10 +86,29 @@ export const TOMADAS = [
           { t: 6.9, d: 4.0, txt: 'Jesus olhou-o com piedade.' }],
     bal: [{ t: 11.2, d: 5.0, txt: 'Para isso nasci e para isso vim ao mundo.', x: 0.47, y: 0.3, lado: 'e' }] },
 
-  { q: ['c14-q16b'], seg: [7.5], mus: 0.3, fusao: 1.2, cam: [0.6, 0.45, 1.0, 0.6, 0.45, 1.06],
+  // VJ 93.3: saiu correndo da sala, gritando — de costas para a porta, fugindo do salão
+  { q: ['c14-q16d'], seg: [6.0], mus: 0.3, fusao: 1.2, cam: [0.6, 0.45, 1.0, 0.6, 0.45, 1.06],
     bal: [{ t: 0.6, d: 3.8, txt: 'É tarde, é tarde demais!', x: 0.64, y: 0.3, lado: 'd' }] },
 
-  // VJ 93.3: "em desespero, foi e se enforcou" — só a árvore seca, sem corpo
-  { q: ['c14-q17-arvore'], seg: [7.0], mus: 0.3, fusao: 1.6, cam: [0.35, 0.5, 1.0, 0.35, 0.5, 1.06],
-    leg: [{ t: 0.8, d: 5.0, txt: 'Em desespero, Judas foi e se enforcou.' }] },
+  { q: ['c14-q17-corda'], seg: [13.6], mus: 0.3, fusao: 1.6, cam: [0.35, 0.5, 1.0, 0.33, 0.45, 1.08],
+    leg: [{ t: 0.6, d: 5.5, txt: 'Sentiu que não podia suportar a crucifixão de Jesus' },
+          { t: 6.6, d: 4.8, txt: 'e, em desespero, foi e se enforcou.' }] },
+
+  // VJ 93.4–93.5: mais tarde, no caminho do Calvário
+  { q: ['c14-q18-cortejo'], seg: [14.5], mus: 0.45, fusao: 1.8, cam: [0.45, 0.55, 1.0, 0.42, 0.6, 1.08],
+    leg: [{ t: 0.6, d: 6.8, txt: 'Mais tarde, naquele mesmo dia, levavam Jesus do tribunal de Pilatos ao Calvário.' },
+          { t: 7.9, d: 4.2, txt: 'A turba zombava e insultava.' }] },
+
+  { q: ['c14-q19-corpo'], seg: [28.9], mus: 0.3, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.68, 0.45, 1.2],
+    leg: [{ t: 0.6, d: 7.5, txt: 'Num lugar deserto, junto a uma árvore seca, viram o corpo sem vida de Judas.' },
+          { t: 8.6, d: 5.5, txt: 'As zombarias e os insultos da turba foram interrompidos.' },
+          { t: 14.6, d: 7.8, txt: 'Era um quadro repugnante: o peso do corpo rompera a corda e, ao cair, mutilara-se horrivelmente.' },
+          { t: 22.9, d: 4.2, txt: 'Os cães agora o devoravam.' }] },
+
+  { q: ['c14-q20-enterro'], seg: [8.2], mus: 0.3, fusao: 1.2, cam: [0.5, 0.55, 1.0, 0.5, 0.6, 1.06],
+    leg: [{ t: 0.6, d: 5.8, txt: 'Os restos foram logo enterrados, longe da vista de todos.' }] },
+
+  { q: ['c14-q21-palidos'], seg: [17.8], mus: 0.45, fusao: 1.2, cam: [0.4, 0.45, 1.0, 0.35, 0.42, 1.08],
+    leg: [{ t: 0.6, d: 7.8, txt: 'A zombaria diminuiu, e o rosto pálido de muitos revelava os fortes temores de seu íntimo.' },
+          { t: 8.9, d: 7.1, txt: 'Parecia que a retribuição já começava a atingir os culpados do sangue de Jesus.' }] },
 ];
