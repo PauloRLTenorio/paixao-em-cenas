@@ -40,7 +40,7 @@ export const TOMADAS = [
           { t: 5.9, d: 7.5, txt: 'O peso do pecado do mundo O envolveu em trevas: já não sentia a presença do Pai.' },
           { t: 13.7, d: 5.9, txt: 'Viu a fraqueza do homem e o sofrimento de um mundo perdido.' },
           { t: 19.9, d: 4.9, txt: 'Então decidiu: salvaria o homem, custasse o que custasse.' }],
-    bal: [{ t: 25.1, d: 8.1, txt: 'Meu Pai, se não é possível passar de Mim este cálice sem que Eu o beba, faça-se a Tua vontade.', x: 0.67, y: 0.32, lado: 'd' }] },
+    bal: [{ t: 25.1, d: 8.1, txt: 'Meu Pai, se não é possível passar de Mim este cálice sem que Eu o beba, faça-se a Tua vontade.', x: 0.67, y: 0.32, lado: 'd', cel: { y: 0.06 } }] },
 
   { q: ['q11-01'], seg: [11.4], mus: 0.25, fusao: 1.4, cam: [0.5, 0.5, 1.12, 0.5, 0.55, 1.0],
     leg: [{ t: 0.6, d: 3.6, txt: 'Ele caiu desmaiado no chão.' },
@@ -59,5 +59,5 @@ export const TOMADAS = [
     leg: [{ t: 0.5, d: 5.5, txt: 'O rosto manchado de sangue agora refletia a paz do Céu.' }] },
 
   { v: 't15-tochas', ini: 0, fim: 10, mus: 0.3, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.55, 0.45, 1.05],
-    bal: [{ t: 5.4, d: 4.2, txt: 'Levantai-vos, vamos! Eis que o traidor se aproxima.', x: 0.64, y: 0.3, cima: true }] },
+    bal: [{ t: 5.4, d: 4.2, txt: 'Levantai-vos, vamos! Eis que o traidor se aproxima.', x: 0.64, y: 0.3, cima: true, cel: { y: 0.04, cima: false, lado: 'e' } }] },
 ];

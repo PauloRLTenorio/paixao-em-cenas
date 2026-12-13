@@ -4,10 +4,10 @@
 const CAPS = [13, 14];
 const pedido = Number(new URLSearchParams(location.search).get('cap'));
 const NCAP = CAPS.includes(pedido) ? pedido : 13;
-const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=10`);
+const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=13`);
 
 const $ = (s) => document.querySelector(s);
-const quadro = $('#quadro'), legenda = $('#legenda'), barraI = $('#barra i');
+const quadro = $('#quadro'), baloes = $('#baloes'), legenda = $('#legenda'), barraI = $('#barra i');
 const camadas = [...document.querySelectorAll('.camada')];
 const VERSAO = '?v=4';                  // mude ao trocar arquivos em media/, para o navegador não usar o antigo guardado
 const FUSAO = 0.9;                         // segundos de fusão entre tomadas
@@ -68,18 +68,26 @@ function montar(cm, t) {
     // (x, y) = onde fica a boca de quem fala; o balão se abre acima (ou abaixo, com "cima") e a ponta aponta para lá
     // lado: 'd' = balão se abre para a direita do ponto, 'e' = para a esquerda (para não cobrir o rosto)
     const esq = b.lado ? b.lado === 'd' : b.x < 0.6;
-    el.style.left = esq ? `calc(${b.x * 100}% - 3cqw)` : 'auto';
-    el.style.right = esq ? 'auto' : `calc(${(1 - b.x) * 100}% - 3cqw)`;
-    if (b.cima) el.style.top = `calc(${b.y * 100}% + 2.4cqw)`; else el.style.bottom = `calc(${(1 - b.y) * 100}% + 2.4cqw)`;
-    el.style.setProperty('--cx', esq ? '1.8cqw' : 'calc(100% - 4.2cqw)');
+    el.style.left = esq ? `calc(${b.x * 100}% - 3 * var(--q))` : 'auto';
+    el.style.right = esq ? 'auto' : `calc(${(1 - b.x) * 100}% - 3 * var(--q))`;
+    if (b.cima) el.style.top = `calc(${b.y * 100}% + 2.4 * var(--q))`; else el.style.bottom = `calc(${(1 - b.y) * 100}% + 2.4 * var(--q))`;
+    el.style.setProperty('--cx', esq ? 'calc(1.8 * var(--q))' : 'calc(100% - 4.2 * var(--q))');
     el.style.setProperty('--ponta', esq ? '10%' : '90%');
     el.style.setProperty('--ox', esq ? '0%' : '100%');
-    quadro.appendChild(el); const o = { b, el }; caberNaTela(o); return o;
+    baloes.appendChild(el); const o = { b, el }; caberNaTela(o); return o;
   });
 }
 // em tela pequena (celular) o balão fica mais largo que o previsto: puxa-o para dentro da tela
 // e move a ponta para que continue apontando para quem fala
-function caberNaTela({ b, el }) {
+// celular em pé: um balão pode ter posição própria em b.cel ({ x, y, lado, cima }), quando a normal cobriria um rosto
+const emPe = matchMedia('(orientation: portrait)');
+const posDe = (b) => (emPe.matches && b.cel ? { ...b, ...b.cel } : b);
+function caberNaTela({ b: b0, el }) {
+  posBaloes();
+  const b = posDe(b0);
+  el.classList.toggle('cima', !!b.cima);
+  el.style.top = b.cima ? `calc(${b.y * 100}% + 2.4 * var(--q))` : 'auto';
+  if (b.cima) el.style.bottom = 'auto';
   const W = quadro.clientWidth; if (!W) return;
   const esq = b.lado ? b.lado === 'd' : b.x < 0.6;
   // largura natural do balão (sem a borda da tela apertando), depois fixa
@@ -88,8 +96,14 @@ function caberNaTela({ b, el }) {
   const ax = b.x * W, base = esq ? ax - 0.03 * W : ax + 0.03 * W - w, m = Math.max(4, W * 0.012);
   const nl = Math.max(m, Math.min(base, W - w - m));
   el.style.left = `${nl}px`;
+  // nunca passa da borda de cima da tela: se passaria, desce o balão o necessário
+  if (!b.cima) {
+    el.style.bottom = `calc(${(1 - b.y) * 100}% + 2.4 * var(--q))`;
+    const topo = baloes.getBoundingClientRect().top + el.offsetTop;
+    if (topo < m) el.style.bottom = `${parseFloat(getComputedStyle(el).bottom) - (m - topo)}px`;
+  }
   if (Math.abs(nl - base) < 1) {
-    el.style.setProperty('--cx', esq ? '1.8cqw' : 'calc(100% - 4.2cqw)');
+    el.style.setProperty('--cx', esq ? 'calc(1.8 * var(--q))' : 'calc(100% - 4.2 * var(--q))');
     el.style.setProperty('--ponta', esq ? '10%' : '90%');
     el.style.setProperty('--ox', esq ? '0%' : '100%');
     return;
@@ -100,7 +114,14 @@ function caberNaTela({ b, el }) {
   el.style.setProperty('--ponta', `${Math.max(0, Math.min(100, ((ax - nl - cx) / tw) * 100))}%`);
   el.style.setProperty('--ox', `${((ax - nl) / w) * 100}%`);
 }
-addEventListener('resize', () => camadas.forEach((c) => (c.balos || []).forEach(caberNaTela)));
+// a camada dos balões acompanha o quadro (mesma posição e tamanho)
+function posBaloes() {
+  const r = quadro.getBoundingClientRect();
+  Object.assign(baloes.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+  baloes.style.setProperty('--q', `${r.width / 100}px`);
+}
+posBaloes();
+addEventListener('resize', () => { posBaloes(); camadas.forEach((c) => (c.balos || []).forEach(caberNaTela)); });
 function limpar(cm) {
   if (cm.vid) { cm.vid.pause(); cm.vid.removeAttribute('src'); cm.vid.load(); }
   (cm.balos || []).forEach((x) => x.el.remove()); cm.balos = null; cm.innerHTML = ''; cm.t = null;
