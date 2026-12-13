@@ -8,7 +8,7 @@ export const CAPITULO = {
   titulo: 'O julgamento de Cristo',
   descricao: 'Diante de Pilatos e de Herodes, Ele ficou em silêncio. Um pequeno filme, quase sem palavras.',
   livro: L + '761#761',
-  trilha: 'trilha14a.mp3',
+  trilha: 'trilha15a.mp3',
   volTrilha: 0.55,
   fim: { titulo: 'Que farei de Jesus?', texto: 'A pergunta de Pilatos é a pergunta de cada um de nós.' },
 };
