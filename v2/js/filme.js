@@ -1,6 +1,6 @@
 // A Paixão em Cenas — v2. Um filme contínuo: tomadas de vídeo (com o som delas) e sequências de quadros,
 // em fusão; balões de fala presos a quem fala; legendas curtas; trilha musical por baixo, que abaixa nas falas.
-import { CAPITULO, TOMADAS } from './roteiro.js?v=5';
+import { CAPITULO, TOMADAS } from './roteiro.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), legenda = $('#legenda'), barraI = $('#barra i');
@@ -16,6 +16,19 @@ TOMADAS.forEach((t) => {
   if (t.q) { t.segs = Array.isArray(t.seg) ? t.seg : t.q.map(() => t.seg); t.marcas = [0]; t.segs.forEach((d) => t.marcas.push(t.marcas.at(-1) + d)); }
   t.dur = t.v ? (t.fim - (t.ini || 0)) : t.marcas.at(-1);
   t.inicio = total; total += t.dur;
+});
+// cada balão some antes de a imagem dele começar a se misturar com a próxima (ou antes da próxima tomada)
+TOMADAS.forEach((t, i) => {
+  const fimTomada = t.dur - (TOMADAS[i + 1]?.fusao ?? FUSAO);
+  (t.bal || []).forEach((b) => {
+    let lim = i === TOMADAS.length - 1 ? t.dur : fimTomada;
+    if (t.q) {
+      const k = t.marcas.findIndex((m, j) => j > 0 && b.t < m) - 1;
+      if (k < t.q.length - 1) lim = Math.min(lim, t.marcas[k + 1] - Math.min(t.mistura ?? 1.2, t.segs[k] * 0.5));
+    }
+    b.fim = Math.min(b.t + b.d, lim - 0.45);   // 0,45 s = tempo do balão sumir
+  });
+  (t.leg || []).forEach((l) => { l.fim = Math.min(l.t + l.d, (i === TOMADAS.length - 1 ? t.dur : fimTomada) - 0.35); });
 });
 
 // ---------- trilha (Web Audio: o volume funciona também no iPhone) ----------
@@ -93,6 +106,7 @@ function trocar() {
   ativa = 1 - ativa;
   if (camadas[ativa].t !== t) { limpar(camadas[ativa]); montar(camadas[ativa], t); }
   iniciar(idx + 1);
+  (velha.balos || []).forEach((x) => x.el.classList.remove('on'));
   velha.classList.remove('on');
   const n = idx;
   setTimeout(() => { if (idx === n && velha !== camadas[ativa]) prepararProxima(); }, ((t.fusao ?? FUSAO) + 0.2) * 1000);
@@ -119,16 +133,18 @@ function quadroDaTomada(cm, e) {
     cm.imgs.forEach((im, j) => { im.style.opacity = j === k ? 1 : (j === k + 1 ? a : (j < k && j === cm.imgs.length - 1 ? 1 : 0)); });
     if (k >= cm.imgs.length) cm.imgs[cm.imgs.length - 1].style.opacity = 1;
   }
-  (cm.balos || []).forEach(({ b, el }) => el.classList.toggle('on', e >= b.t && e < b.t + b.d));
+  (cm.balos || []).forEach(({ b, el }) => el.classList.toggle('on', e >= b.t && e < b.fim));
 }
 
 function falas(t, e) {
-  const l = (t.leg || []).find((x) => e >= x.t && e < x.t + x.d);
+  const l = (t.leg || []).find((x) => e >= x.t && e < x.fim);
   const txt = l ? l.txt : '';
   if (legenda.dataset.txt !== txt) {
     legenda.dataset.txt = txt;
-    const velho = legenda.querySelector('span.on'); if (velho) { velho.classList.remove('on'); setTimeout(() => velho.remove(), 900); }
-    if (txt) { const s = document.createElement('span'); s.textContent = txt; if (l.grande) s.className = 'grande'; legenda.appendChild(s); setTimeout(() => s.classList.add("on"), 40); }
+    const velhos = [...legenda.querySelectorAll('span')];
+    velhos.forEach((v) => { v.classList.remove('on'); v.classList.add('sai'); setTimeout(() => v.remove(), 320); });
+    if (txt) { const s = document.createElement('span'); s.textContent = txt; if (l.grande) s.className = 'grande'; legenda.appendChild(s);
+      setTimeout(() => { if (s.isConnected) s.classList.add('on'); }, velhos.length ? 360 : 40); }
   }
 }
 

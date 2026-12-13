@@ -38,7 +38,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* legenda curta (o que está acontecendo) */
 #legenda { position: absolute; left: 0; right: 0; bottom: 6cqw; text-align: center; padding: 0 8cqw; pointer-events: none;
   font-size: clamp(15px, 2.5cqw, 36px); letter-spacing: 0.01em; text-shadow: 0 0.2cqw 1.2cqw #000, 0 0 3cqw #000; }
-#legenda span { display: inline-block; opacity: 0; transform: translateY(0.8cqw); transition: opacity 0.9s ease, transform 1.2s ease; }
+#legenda span { display: inline-block; opacity: 0; transform: translateY(0.5cqw); transition: opacity 0.45s ease, transform 0.6s ease; }
+#legenda span.sai { position: absolute; left: 0; right: 0; transition: opacity 0.28s ease; }
 #legenda span.on { opacity: 1; transform: none; }
 #legenda span.grande { font-size: 1.6em; font-weight: 600; }
 
