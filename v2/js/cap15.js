@@ -144,7 +144,7 @@ export const TOMADAS = [
           { t: 8.8, d: 6.9, txt: "Eis que eu vo-Lo apresento, para que saibais que eu não acho nEle crime algum.", x: 0.56, y: 0.15, lado: "d" }] },
 
   // VJ 101.7–101.12 (Jo 19:6, 12)
-  { q: ["c15-q17", "c15-q08", "c15-q09"], seg: [5.0, 8.1, 7.7], mus: 0.4, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.5, 0.4, 1.05],
+  { q: ["c15-q17b", "c15-q08b", "c15-q09b"], seg: [5.0, 8.1, 7.7], mus: 0.4, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.5, 0.4, 1.05],
     bal: [{ t: 0.4, d: 2.6, txt: "Crucifica-O, crucifica-O!", x: 0.3, y: 0.36, lado: "e" },
           { t: 5.2, d: 5.9, txt: "Tomai-O vós outros e crucificai-O; porque eu não acho nEle crime algum.", x: 0.6, y: 0.2, lado: "e" },
           { t: 13.3, d: 4.9, txt: "Se soltas a Este, não és amigo de César!", x: 0.22, y: 0.3, lado: "d" }] },
@@ -156,12 +156,12 @@ export const TOMADAS = [
     bal: [{ t: 7.5, d: 5.3, txt: "Estou inocente do sangue dEste Justo; fique o caso convosco!", x: 0.5, y: 0.12, lado: "d" }] },
 
   // VJ 102.3–102.5 (Mt 27:25)
-  { q: ["c15-q24"], seg: [14.1], mus: 0.4, fusao: 1.2, cam: [0.45, 0.5, 1.0, 0.45, 0.45, 1.06],
+  { q: ["c15-q24b"], seg: [14.1], mus: 0.4, fusao: 1.2, cam: [0.45, 0.5, 1.0, 0.45, 0.45, 1.06],
     leg: [{ t: 6.1, d: 5.4, txt: "Essas terríveis palavras foram repetidas pelos sacerdotes e pelo povo." }],
     bal: [{ t: 0.4, d: 5.3, txt: "Caia sobre nós o Seu sangue e sobre nossos filhos!", x: 0.37, y: 0.4, lado: "e" }] },
 
   // VJ 101.14
-  { q: ["c15-q25"], seg: [8.8], mus: 0.5, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.07],
+  { q: ["c15-q25b"], seg: [8.8], mus: 0.5, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.07],
     leg: [{ t: 0.4, d: 5.4, txt: "Novamente mandou açoitar Jesus, e O entregou para ser crucificado." }] },
 
   // VJ 102.1
