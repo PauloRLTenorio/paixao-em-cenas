@@ -1,6 +1,6 @@
 // A Paixão em Cenas — v2. Um filme contínuo: tomadas de vídeo (com o som delas) e sequências de quadros,
 // em fusão; balões de fala presos a quem fala; legendas curtas; trilha musical por baixo, que abaixa nas falas.
-import { CAPITULO, TOMADAS } from './roteiro.js?v=4';
+import { CAPITULO, TOMADAS } from './roteiro.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), legenda = $('#legenda'), barraI = $('#barra i');
