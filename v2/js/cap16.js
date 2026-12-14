@@ -15,26 +15,26 @@ export const CAPITULO = {
 
 export const TOMADAS = [
   // VJ 105.1
-  { q: ["c16-q01"], seg: [18.1], mus: 0.6, cam: [0.5, 0.45, 1.0, 0.5, 0.4, 1.07],
+  { q: ["c16-v01"], seg: [18.1], mus: 0.6, cam: [0.5, 0.45, 1.0, 0.5, 0.4, 1.07],
     leg: [{ t: 0.4, d: 7.4, txt: "Jesus foi levado ao Calvário apressadamente, em meio a zombarias e gritos de insulto da multidão." },
           { t: 8.2, d: 7.4, txt: "Ao passar o limiar do tribunal, puseram-Lhe sobre os ombros feridos a cruz destinada a Barrabás." }] },
 
   // VJ 105.1
-  { q: ["c16-q02"], seg: [9.1], mus: 0.55, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.55, 0.45, 1.06],
+  { q: ["c16-v02"], seg: [9.1], mus: 0.55, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.55, 0.45, 1.06],
     leg: [{ t: 0.4, d: 6.1, txt: "Os dois ladrões que seriam crucificados com Jesus também receberam suas cruzes." }] },
 
   // VJ 105.2
-  { q: ["c16-q03"], seg: [17.1], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.55, 1.07],
+  { q: ["c16-v01b", "c16-v03"], seg: [10.1, 8.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.55, 1.07],
     leg: [{ t: 0.4, d: 7.7, txt: "O peso do madeiro era mais do que o Salvador podia suportar, em Sua exaustão e sofrimento." },
-          { t: 8.5, d: 6.1, txt: "Andou apenas alguns passos e caiu desmaiado sob o peso da cruz." }] },
+          { t: 10.3, d: 6.1, txt: "Andou apenas alguns passos e caiu desmaiado sob o peso da cruz." }] },
 
   // VJ 105.3
-  { q: ["c16-q04"], seg: [19.1], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
+  { q: ["c16-v04a", "c16-v04"], seg: [12.1, 8.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
     leg: [{ t: 0.4, d: 9.7, txt: "Quando voltou a Si, a cruz foi outra vez colocada sobre Seus ombros. Cambaleou mais alguns passos e outra vez caiu sem sentidos." },
-          { t: 10.5, d: 6.1, txt: "Seus algozes ficaram perplexos, sem saber quem deveria levar aquele fardo humilhante." }] },
+          { t: 12.3, d: 6.1, txt: "Seus algozes ficaram perplexos, sem saber quem deveria levar aquele fardo humilhante." }] },
 
   // VJ 105.4–106.1
-  { q: ["c16-q05"], seg: [18.6], mus: 0.5, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.45, 0.45, 1.07],
+  { q: ["c16-q05n"], seg: [18.6], mus: 0.5, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.45, 0.45, 1.07],
     leg: [{ t: 0.4, d: 7.4, txt: "Naquele momento apareceu Simão, um cireneu, a quem obrigaram a levar a cruz até o Calvário." },
           { t: 8.2, d: 7.7, txt: "Os filhos de Simão eram discípulos de Jesus. Aquele peso se tornou um meio para sua conversão." }] },
 
@@ -49,13 +49,18 @@ export const TOMADAS = [
           { t: 7.2, d: 5.4, txt: "Os dois ladrões reagiram; o Salvador, porém, não ofereceu resistência." }] },
 
   // VJ 107.1–107.2
-  { q: ["c16-q08"], seg: [26.8], mus: 0.35, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.07],
+  { q: ["c16-v08b", "c16-v08", "c16-v08c"], seg: [17.2, 5.6, 6.7], mus: 0.35, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
     leg: [{ t: 0.4, d: 5.7, txt: "Devia Aquele que havia ressuscitado os mortos entregar-Se para ser crucificado?" },
-          { t: 6.5, d: 8.4, txt: "Ela viu Suas mãos serem estendidas no madeiro — aquelas mãos que sempre se estenderam para abençoar os sofredores." },
-          { t: 15.3, d: 8.7, txt: "Quando os pregos Lhe perfuraram as mãos, os discípulos levaram o corpo desmaiado de Maria para longe daquela cena cruel." }] },
+          { t: 6.5, d: 8.7, txt: "Ela viu também Suas mãos serem estendidas no madeiro — aquelas mãos que sempre se estenderam para abençoar os sofredores." },
+          { t: 17.4, d: 3.4, txt: "Trouxeram cravos e martelo." },
+          { t: 23.0, d: 4.4, txt: "Quando os pregos Lhe perfuraram as mãos," }] },
+
+  // VJ 107.2
+  { v: "c16-t08-maria", ini: 0, fim: 13.0, mus: 0.2, fusao: 0.8, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.04],
+    leg: [{ t: 4.3, d: 6.4, txt: "os discípulos levaram o corpo desmaiado de Maria para longe daquela cena cruel." }] },
 
   // VJ 107.3 (Is 63:3)
-  { q: ["c16-q09"], seg: [17.9], mus: 0.3, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
+  { q: ["c16-q09n"], seg: [17.9], mus: 0.3, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
     leg: [{ t: 0.4, d: 7.7, txt: "O Salvador não soltou um gemido sequer. De Seu rosto pálido e sereno, o suor corria fartamente." },
           { t: 8.5, d: 6.7, txt: "“O lagar, Eu o pisei sozinho, e dos povos nenhum homem se achava comigo.”" }] },
 
@@ -66,16 +71,18 @@ export const TOMADAS = [
     bal: [{ t: 5.2, d: 4.6, txt: "Pai, perdoa-lhes, porque não sabem o que fazem.", x: 0.48, y: 0.336, lado: "e" }] },
 
   // VJ 108.3
-  { q: ["c16-q11"], seg: [15.9], mus: 0.6, fusao: 1.6, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
+  { q: ["c16-q11"], seg: [15.7], mus: 0.6, fusao: 1.6, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
     leg: [{ t: 0.4, d: 5.1, txt: "Toda vez que pecamos, Cristo é ferido outra vez." },
           { t: 5.9, d: 7.0, txt: "Por nós, Ele ergue as mãos feridas diante do trono do Pai e diz: “Perdoa-lhes.”" }] },
 
   // VJ 108.4
-  { q: ["c16-q12"], seg: [8.7], mus: 0.5, fusao: 1.6, cam: [0.5, 0.5, 1.0, 0.5, 0.4, 1.06],
-    leg: [{ t: 0.4, d: 5.7, txt: "Homens fortes levantaram o madeiro e o fincaram violentamente no chão." }] },
+  { q: ["c16-v12", "c16-v12b", "c16-v12c"], seg: [8.5, 6.3, 7.8], mus: 0.5, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
+    leg: [{ t: 0.4, d: 6.1, txt: "Logo depois de pregar Jesus na cruz, homens fortes levantaram o madeiro" },
+          { t: 8.7, d: 4.1, txt: "e o fincaram violentamente no chão." },
+          { t: 15.0, d: 5.1, txt: "Isso causou um intenso sofrimento ao Filho de Deus." }] },
 
   // VJ 108.4–108.9 (Jo 19:19–22)
-  { q: ["c16-q13", "c16-q14"], seg: [12.3, 15.7], mus: 0.45, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.5, 0.45, 1.05],
+  { q: ["c16-q13n", "c16-q14"], seg: [12.3, 15.7], mus: 0.45, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.5, 0.45, 1.05],
     leg: [{ t: 0.4, d: 5.4, txt: "Pilatos mandou afixar um letreiro em latim, grego e hebraico:" },
           { t: 6.2, d: 4.1, txt: "“Jesus Nazareno, o Rei dos judeus.”" }],
     bal: [{ t: 12.5, d: 3.6, txt: "Não escrevas: Rei dos judeus,", x: 0.47, y: 0.408, lado: "e" },
@@ -95,12 +102,12 @@ export const TOMADAS = [
           { t: 17.5, d: 3.9, txt: "Desça da cruz, e creremos nEle.", x: 0.74, y: 0.24, lado: "d" }] },
 
   // VJ 108.14
-  { q: ["c16-q17"], seg: [15.8], mus: 0.6, fusao: 1.6, cam: [0.5, 0.35, 1.0, 0.5, 0.3, 1.08],
+  { q: ["c16-q17n"], seg: [15.8], mus: 0.6, fusao: 1.6, cam: [0.5, 0.35, 1.0, 0.5, 0.3, 1.08],
     leg: [{ t: 0.4, d: 7.0, txt: "Cristo poderia ter descido da cruz; mas, se tivesse feito isso, jamais poderíamos ser salvos." },
           { t: 7.8, d: 5.1, txt: "Por amor a nós, Ele Se dispôs a morrer." }] },
 
   // VJ 108.15 (Is 53:5)
-  { q: ["c16-q18"], seg: [17.2], mus: 0.7, fusao: 1.6, cam: [0.5, 0.45, 1.0, 0.5, 0.4, 1.08],
+  { q: ["c16-q18n"], seg: [17.2], mus: 0.7, fusao: 1.6, cam: [0.5, 0.45, 1.0, 0.5, 0.4, 1.08],
     leg: [{ t: 0.4, d: 6.1, txt: "“Mas Ele foi traspassado pelas nossas transgressões e moído pelas nossas iniquidades;" },
           { t: 6.9, d: 7.4, txt: "o castigo que nos traz a paz estava sobre Ele, e pelas Suas pisaduras fomos sarados.”" }] },
 
