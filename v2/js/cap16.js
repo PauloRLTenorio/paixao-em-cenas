@@ -90,16 +90,19 @@ export const TOMADAS = [
           { t: 22.2, d: 3.3, txt: "O que escrevi, escrevi.", x: 0.68, y: 0.348, lado: "d" }] },
 
   // VJ 108.10–108.11 (Sl 22:16, 18)
-  { q: ["c16-q15"], seg: [16.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.07],
+  { q: ["c16-q15"], seg: [16.4], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.07],
     leg: [{ t: 0.4, d: 7.0, txt: "Os soldados dividiram entre si as vestes de Jesus; pela túnica sem costura, lançaram sorte." },
           { t: 7.8, d: 6.4, txt: "“Repartem entre si as Minhas vestes e sobre a Minha túnica deitam sortes.”" }] },
 
-  // VJ 108.12–108.13 (Lc 23:37; Mt 27:42, 43)
-  { q: ["c16-q16"], seg: [24.3], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
-    leg: [{ t: 0.4, d: 5.4, txt: "Sacerdotes, príncipes e escribas zombaram do Filho de Deus agonizante:" }],
-    bal: [{ t: 6.2, d: 5.6, txt: "Se Tu és o Rei dos judeus, salva-Te a Ti mesmo.", x: 0.16, y: 0.264, lado: "e" },
-          { t: 12.2, d: 4.9, txt: "Salvou os outros, a Si mesmo não pode salvar-Se.", x: 0.62, y: 0.24, lado: "d" },
-          { t: 17.5, d: 3.9, txt: "Desça da cruz, e creremos nEle.", x: 0.74, y: 0.24, lado: "d" }] },
+  // VJ 108.12–108.13
+  { q: ["c16-q16"], seg: [8.4], mus: 0.45, fusao: 0.8, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
+    leg: [{ t: 0.4, d: 5.4, txt: "Sacerdotes, príncipes e escribas zombaram do Filho de Deus agonizante:" }] },
+
+  // VJ 108.12–108.13 (Lc 23:37; Mt 27:42, 43) — vídeo com as vozes
+  { v: "c16-t16-zombaria", ini: 0, fim: 11.6, mus: 0.12, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.03],
+    leg: [{ t: 0.6, d: 2.9, txt: "— Se Tu és o Rei dos judeus, salva-Te a Ti mesmo." },
+          { t: 3.7, d: 2.8, txt: "— Salvou os outros, a Si mesmo não pode salvar-Se." },
+          { t: 6.6, d: 3.1, txt: "— Desça da cruz, e creremos nEle." }] },
 
   // VJ 108.14
   { q: ["c16-q17n"], seg: [15.8], mus: 0.6, fusao: 1.6, cam: [0.5, 0.35, 1.0, 0.5, 0.3, 1.08],
