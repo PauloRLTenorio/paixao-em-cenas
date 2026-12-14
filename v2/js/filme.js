@@ -1,10 +1,10 @@
 // A Paixão em Cenas — v2. Um filme contínuo: tomadas de vídeo (com o som delas) e sequências de quadros,
 // em fusão; balões de fala presos a quem fala; legendas curtas; trilha musical por baixo, que abaixa nas falas.
 // capítulo pela URL: ?cap=14 (sem nada = 13). Cada capítulo tem o seu js/capNN.js
-const CAPS = [13, 14, 15, 16, 17];
+const CAPS = [12, 13, 14, 15, 16, 17];
 const pedido = Number(new URLSearchParams(location.search).get('cap'));
 const NCAP = CAPS.includes(pedido) ? pedido : 13;
-const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=22`);
+const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=23`);
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), baloes = $('#baloes'), legenda = $('#legenda'), barraI = $('#barra i');
