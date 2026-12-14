@@ -24,24 +24,24 @@ export const TOMADAS = [
     leg: [{ t: 0.4, d: 6.1, txt: "Os dois ladrões que seriam crucificados com Jesus também receberam suas cruzes." }] },
 
   // VJ 105.2
-  { q: ["c16-v01b", "c16-v03"], seg: [10.1, 8.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.55, 1.07],
+  { q: ["c16-v01b", "c16-v03n"], seg: [10.1, 8.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.55, 1.07],
     leg: [{ t: 0.4, d: 7.7, txt: "O peso do madeiro era mais do que o Salvador podia suportar, em Sua exaustão e sofrimento." },
           { t: 10.3, d: 6.1, txt: "Andou apenas alguns passos e caiu desmaiado sob o peso da cruz." }] },
 
   // VJ 105.3
-  { q: ["c16-v04a", "c16-v04"], seg: [12.1, 8.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
+  { q: ["c16-v04a", "c16-v04"], seg: [12.1, 9.0], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
     leg: [{ t: 0.4, d: 9.7, txt: "Quando voltou a Si, a cruz foi outra vez colocada sobre Seus ombros. Cambaleou mais alguns passos e outra vez caiu sem sentidos." },
           { t: 12.3, d: 6.1, txt: "Seus algozes ficaram perplexos, sem saber quem deveria levar aquele fardo humilhante." }] },
+
+  // VJ 106.3
+  { q: ["c16-q06n"], seg: [16.2], mus: 0.45, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
+    leg: [{ t: 0.4, d: 6.4, txt: "A mãe de Jesus O havia seguido naquela terrível jornada até o Calvário." },
+          { t: 7.2, d: 6.4, txt: "Seu coração ansiava por Lhe prestar socorro, mas esse privilégio lhe foi negado." }] },
 
   // VJ 105.4–106.1
   { q: ["c16-q05n"], seg: [18.6], mus: 0.5, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.45, 0.45, 1.07],
     leg: [{ t: 0.4, d: 7.4, txt: "Naquele momento apareceu Simão, um cireneu, a quem obrigaram a levar a cruz até o Calvário." },
           { t: 8.2, d: 7.7, txt: "Os filhos de Simão eram discípulos de Jesus. Aquele peso se tornou um meio para sua conversão." }] },
-
-  // VJ 106.3–106.4
-  { q: ["c16-q06"], seg: [16.4], mus: 0.45, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
-    leg: [{ t: 0.4, d: 6.4, txt: "A mãe de Jesus O havia seguido naquela terrível jornada até o Calvário." },
-          { t: 7.2, d: 6.4, txt: "Seu coração ansiava por Lhe prestar socorro, mas esse privilégio lhe foi negado." }] },
 
   // VJ 106.2
   { q: ["c16-q07"], seg: [15.4], mus: 0.4, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
@@ -49,7 +49,7 @@ export const TOMADAS = [
           { t: 7.2, d: 5.4, txt: "Os dois ladrões reagiram; o Salvador, porém, não ofereceu resistência." }] },
 
   // VJ 107.1–107.2
-  { q: ["c16-v08b", "c16-v08", "c16-v08c"], seg: [17.2, 5.6, 6.7], mus: 0.35, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
+  { q: ["c16-v08bn", "c16-v08", "c16-v08cn"], seg: [17.2, 5.6, 6.7], mus: 0.35, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
     leg: [{ t: 0.4, d: 5.7, txt: "Devia Aquele que havia ressuscitado os mortos entregar-Se para ser crucificado?" },
           { t: 6.5, d: 8.7, txt: "Ela viu também Suas mãos serem estendidas no madeiro — aquelas mãos que sempre se estenderam para abençoar os sofredores." },
           { t: 17.4, d: 3.4, txt: "Trouxeram cravos e martelo." },
@@ -60,15 +60,15 @@ export const TOMADAS = [
     leg: [{ t: 4.3, d: 6.4, txt: "os discípulos levaram o corpo desmaiado de Maria para longe daquela cena cruel." }] },
 
   // VJ 107.3 (Is 63:3)
-  { q: ["c16-q09n"], seg: [17.9], mus: 0.3, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
+  { q: ["c16-q09m"], seg: [17.9], mus: 0.3, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
     leg: [{ t: 0.4, d: 7.7, txt: "O Salvador não soltou um gemido sequer. De Seu rosto pálido e sereno, o suor corria fartamente." },
           { t: 8.5, d: 6.7, txt: "“O lagar, Eu o pisei sozinho, e dos povos nenhum homem se achava comigo.”" }] },
 
   // VJ 108.1–108.2 (Lc 23:34)
-  { q: ["c16-q10"], seg: [20.6], mus: 0.3, fusao: 1.4, cam: [0.5, 0.35, 1.0, 0.5, 0.3, 1.07],
+  { q: ["c16-q10n"], seg: [20.6], mus: 0.3, fusao: 1.4, cam: [0.5, 0.35, 1.0, 0.5, 0.3, 1.07],
     leg: [{ t: 0.4, d: 4.4, txt: "Tendo piedade deles por sua ignorância, orou:" },
           { t: 10.2, d: 7.4, txt: "Essa oração abrangia o mundo todo, cada pecador, desde o princípio até a consumação do século." }],
-    bal: [{ t: 5.2, d: 4.6, txt: "Pai, perdoa-lhes, porque não sabem o que fazem.", x: 0.48, y: 0.336, lado: "e" }] },
+    bal: [{ t: 5.2, d: 4.6, txt: "Pai, perdoa-lhes, porque não sabem o que fazem.", x: 0.37, y: 0.36, lado: "d", cima: true }] },
 
   // VJ 108.3
   { q: ["c16-q11"], seg: [15.7], mus: 0.6, fusao: 1.6, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],
