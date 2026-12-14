@@ -14,7 +14,7 @@ O livro *Vida de Jesus* (Ellen G. White, ID 1727) em **pequenos filmes**, capít
 Ver a memória `feedback-filmes-em-cenas`: livro ao pé da letra, revisão UX com prints (computador e celular em pé) depois de cada imagem/vídeo, balões em `#baloes` com `cel:` para o celular em pé, tempo de leitura conferido com `_trabalho/ferramentas/checa-tempos.mjs`. Para testar vídeos com salto de tempo, usar o servidor com Range (`_trabalho/ferramentas/servidor-range.py`, config "paixao-range", porta 8793).
 
 ## v2 — filme (12/12/2026)
-`v2/` é o formato novo, pedido pelo Paulo: filme 16:9 que toca sozinho, com vídeos e sequências de quadros do Gemini, balões de fala de gibi, legendas curtas e trilha do Gemini (sem som sintetizado). Prontos: caps. 13 a 16 (15 e 16 em 13/12/2026, cada um com trilha própria).
+`v2/` é o formato novo, pedido pelo Paulo: filme 16:9 que toca sozinho, com vídeos e sequências de quadros do Gemini, balões de fala de gibi, legendas curtas e trilha do Gemini (sem som sintetizado). Prontos: caps. 12 a 17, a Parte 3 inteira (15 e 16 em 13/12/2026; 12 e 17 em 14/12/2026; cada um com trilha própria).
 - `v2/js/roteiro.js`: as tomadas (vídeo `v` ou quadros `q` + `seg`, balões `bal` com x/y na boca de quem fala, legendas `leg`, volume da música `mus`).
 - `v2/js/filme.js`: o player. `PX.ver(i, seg)` no console mostra uma tomada parada, para conferir.
 - Originais em `_trabalho/v2/` (fora do git); `_trabalho/ferramentas/midia-v2.sh` converte para `v2/media/`.
