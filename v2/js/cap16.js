@@ -49,11 +49,17 @@ export const TOMADAS = [
           { t: 7.2, d: 5.4, txt: "Os dois ladrões reagiram; o Salvador, porém, não ofereceu resistência." }] },
 
   // VJ 107.1–107.2
-  { q: ["c16-v08bn", "c16-v08", "c16-v08cn"], seg: [17.2, 5.6, 6.7], mus: 0.35, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
+  { q: ["c16-v08bn", "c16-v08"], seg: [17.2, 4.8], mus: 0.35, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
     leg: [{ t: 0.4, d: 5.7, txt: "Devia Aquele que havia ressuscitado os mortos entregar-Se para ser crucificado?" },
-          { t: 6.5, d: 8.7, txt: "Ela viu também Suas mãos serem estendidas no madeiro — aquelas mãos que sempre se estenderam para abençoar os sofredores." },
-          { t: 17.4, d: 3.4, txt: "Trouxeram cravos e martelo." },
-          { t: 23.0, d: 4.4, txt: "Quando os pregos Lhe perfuraram as mãos," }] },
+          { t: 6.5, d: 8.7, txt: "Ela viu também Suas mãos serem estendidas no madeiro — aquelas mãos que sempre se estenderam para abençoar os sofredores." }] },
+
+  // VJ 107.2 — vídeo: o martelo (a mão fica fora do quadro)
+  { v: "c16-t08-martelo", ini: 0, fim: 6.8, mus: 0.2, fusao: 0.8, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.03],
+    leg: [{ t: 0.6, d: 3.4, txt: "Trouxeram cravos e martelo." }] },
+
+  // VJ 107.2
+  { q: ["c16-v08cn"], seg: [7.0], mus: 0.25, fusao: 0.6, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.05],
+    leg: [{ t: 0.4, d: 4.4, txt: "Quando os pregos Lhe perfuraram as mãos," }] },
 
   // VJ 107.2
   { v: "c16-t08-maria", ini: 0, fim: 13.0, mus: 0.2, fusao: 0.8, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.04],
@@ -76,10 +82,16 @@ export const TOMADAS = [
           { t: 5.9, d: 7.0, txt: "Por nós, Ele ergue as mãos feridas diante do trono do Pai e diz: “Perdoa-lhes.”" }] },
 
   // VJ 108.4
-  { q: ["c16-v12", "c16-v12b", "c16-v12c"], seg: [8.5, 6.3, 7.8], mus: 0.5, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
-    leg: [{ t: 0.4, d: 6.1, txt: "Logo depois de pregar Jesus na cruz, homens fortes levantaram o madeiro" },
-          { t: 8.7, d: 4.1, txt: "e o fincaram violentamente no chão." },
-          { t: 15.0, d: 5.1, txt: "Isso causou um intenso sofrimento ao Filho de Deus." }] },
+  { q: ["c16-v12"], seg: [8.4], mus: 0.5, fusao: 1.4, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
+    leg: [{ t: 0.4, d: 6.1, txt: "Logo depois de pregar Jesus na cruz, homens fortes levantaram o madeiro" }] },
+
+  // VJ 108.4 — vídeo: a cruz cai no buraco
+  { v: "c16-t13-fincada", ini: 0, fim: 8.0, mus: 0.25, fusao: 0.6, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.03],
+    leg: [{ t: 2.6, d: 4.1, txt: "e o fincaram violentamente no chão." }] },
+
+  // VJ 108.4
+  { q: ["c16-v12c"], seg: [8.1], mus: 0.45, fusao: 0.5, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.05],
+    leg: [{ t: 0.4, d: 5.1, txt: "Isso causou um intenso sofrimento ao Filho de Deus." }] },
 
   // VJ 108.4–108.9 (Jo 19:19–22)
   { q: ["c16-q13n", "c16-q14"], seg: [12.3, 15.7], mus: 0.45, fusao: 1.2, cam: [0.5, 0.45, 1.0, 0.5, 0.45, 1.05],
