@@ -24,14 +24,18 @@ export const TOMADAS = [
     leg: [{ t: 0.4, d: 6.1, txt: "Os dois ladrões que seriam crucificados com Jesus também receberam suas cruzes." }] },
 
   // VJ 105.2
-  { q: ["c16-v01b", "c16-v03n"], seg: [10.1, 8.8], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.55, 1.07],
-    leg: [{ t: 0.4, d: 7.7, txt: "O peso do madeiro era mais do que o Salvador podia suportar, em Sua exaustão e sofrimento." },
-          { t: 10.3, d: 6.1, txt: "Andou apenas alguns passos e caiu desmaiado sob o peso da cruz." }] },
+  { q: ["c16-v01b"], seg: [10.4], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.55, 1.07],
+    leg: [{ t: 0.4, d: 7.7, txt: "O peso do madeiro era mais do que o Salvador podia suportar, em Sua exaustão e sofrimento." }] },
 
-  // VJ 105.3
-  { q: ["c16-v04a", "c16-v04"], seg: [12.1, 9.0], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
-    leg: [{ t: 0.4, d: 9.7, txt: "Quando voltou a Si, a cruz foi outra vez colocada sobre Seus ombros. Cambaleou mais alguns passos e outra vez caiu sem sentidos." },
-          { t: 12.3, d: 6.1, txt: "Seus algozes ficaram perplexos, sem saber quem deveria levar aquele fardo humilhante." }] },
+  // VJ 105.2 — vídeo: a cruz arrastando cai no chão (quem a carrega fica fora do quadro)
+  { v: "c16-t03-queda", ini: 0, fim: 10.0, mus: 0.25, fusao: 1.0, cam: [0.5, 0.5, 1.0, 0.5, 0.5, 1.03],
+    leg: [{ t: 0.4, d: 3.3, txt: "Andou apenas alguns passos" },
+          { t: 4.0, d: 4.5, txt: "e caiu desmaiado sob o peso da cruz." }] },
+
+  // VJ 105.2–105.3
+  { q: ["c16-v03n", "c16-v04a", "c16-v04"], seg: [4.8, 11.9, 9.1], mus: 0.45, fusao: 1.2, cam: [0.5, 0.5, 1.0, 0.5, 0.45, 1.06],
+    leg: [{ t: 5.0, d: 9.7, txt: "Quando voltou a Si, a cruz foi outra vez colocada sobre Seus ombros. Cambaleou mais alguns passos e outra vez caiu sem sentidos." },
+          { t: 16.9, d: 6.1, txt: "Seus algozes ficaram perplexos, sem saber quem deveria levar aquele fardo humilhante." }] },
 
   // VJ 106.3
   { q: ["c16-q06n"], seg: [16.2], mus: 0.45, fusao: 1.4, cam: [0.5, 0.4, 1.0, 0.5, 0.35, 1.08],

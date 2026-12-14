@@ -4,7 +4,7 @@
 const CAPS = [12, 13, 14, 15, 16, 17];
 const pedido = Number(new URLSearchParams(location.search).get('cap'));
 const NCAP = CAPS.includes(pedido) ? pedido : 13;
-const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=27`);
+const { CAPITULO, TOMADAS } = await import(`./cap${NCAP}.js?v=28`);
 
 const $ = (s) => document.querySelector(s);
 const quadro = $('#quadro'), baloes = $('#baloes'), legenda = $('#legenda'), barraI = $('#barra i');
